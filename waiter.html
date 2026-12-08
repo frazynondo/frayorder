@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8"><meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FrayOrder"><meta name="apple-mobile-web-app-status-bar-style" content="default"><script src="pwa.js" defer></script>
+<meta name="theme-color" content="#fbf6ee">
+<title>Waiter · FrayOrder</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="staff.css">
+<style>
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 30px}
+.me{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 6px;border-radius:20px;background:var(--ink);color:#fff;font:700 14px var(--display)}
+.me span{width:28px;height:28px;border-radius:50%;background:var(--yellow);color:#111;display:grid;place-items:center;font-size:13px}
+section{margin-top:22px}
+.card+.card{margin-top:12px}
+.card.hot{box-shadow:0 0 0 2.5px var(--yellow),var(--shadow);animation:in .5s var(--ease)}
+@keyframes in{from{transform:translateY(10px);opacity:0}}
+.why{display:grid;gap:8px;margin-top:14px}
+.why button{min-height:52px;border-radius:18px;background:#f4f1ec;font-weight:600;text-align:left;padding:0 16px}
+.why button.back{background:none;text-align:center;color:var(--muted)}
+.compact .dishes{display:flex;gap:6px;margin:12px 0 0}
+.compact .dl{padding:0}
+.compact .dl img{width:60px;height:60px}
+.compact .dl .q,.compact .dl .n{display:none}
+.gn{font:700 17px var(--display);color:#7a5600;margin-top:4px}
+.status{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:17px;background:#f4f1ec;font-weight:700;font-size:14px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.status.mk i{background:var(--ink)}
+.btn.ed{flex:0 0 auto;padding:0 20px}
+.ask{display:block;width:fit-content;max-width:100%;margin-top:4px;padding:3px 9px;border-radius:9px;background:rgba(255,140,0,.16);color:#8a3a00;font:700 13px/1.3 var(--font);text-decoration:none;overflow-wrap:anywhere}
+.compact .dl .ask{display:none}
+.el{flex-wrap:wrap}.elask{flex:1 0 100%;height:44px;border:0;border-radius:14px;padding:0 14px;background:var(--well,#f4f1ec);font:500 14px var(--font);color:var(--ink);outline:none}.elask:focus{box-shadow:inset 0 0 0 2px var(--ink)}
+.oos{color:var(--red);font-weight:700}
+.dl.gone .n{color:var(--faint);text-decoration:line-through}.dl.gone img{filter:grayscale(1);opacity:.5}
+.alert{display:flex;gap:8px;align-items:center;margin-top:12px;padding:10px 14px;border-radius:16px;background:rgba(215,0,21,.08);color:var(--red);font-weight:700;font-size:14px}
+/* edit sheet */
+.scrim{position:fixed;inset:0;z-index:90;background:rgba(17,17,19,.32);opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:91;max-width:560px;margin:0 auto;max-height:calc(100vh - var(--inset,0px) - 24px);display:flex;flex-direction:column;border-radius:32px 32px 0 0;background:rgba(255,252,247,.94);-webkit-backdrop-filter:blur(30px) saturate(1.7);backdrop-filter:blur(30px) saturate(1.7);box-shadow:inset 0 1.5px 0 #fff,0 -30px 60px -30px rgba(40,25,5,.5);transform:translateY(105%);transition:transform .4s var(--ease)}
+.sheet.on{transform:none}
+.sheet .hd{padding:22px 20px 6px}.sheet .hd h3{font:800 26px/1.1 var(--display);letter-spacing:-.04em}.sheet .hd p{color:var(--muted);font-size:14px;margin-top:4px}
+.sheet .bd{overflow:auto;padding:6px 20px 12px;flex:1}
+.el{display:flex;align-items:center;gap:12px;padding:8px 0}
+.el img{width:54px;height:54px;border-radius:16px;object-fit:cover;flex:0 0 auto}
+.el .n{flex:1;min-width:0;font-weight:700;line-height:1.2}.el .n small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.el.gone .n b{text-decoration:line-through;color:var(--faint)}.el.gone img{filter:grayscale(1);opacity:.5}
+.step{display:flex;align-items:center;border-radius:24px;background:var(--well,#f4f1ec);flex:0 0 auto}
+.step button{width:46px;height:48px;font-size:22px;font-weight:600}.step span{min-width:22px;text-align:center;font:800 17px var(--display)}
+.rm{min-height:44px;padding:0 14px;border-radius:22px;background:rgba(215,0,21,.09);color:var(--red);font-weight:700;font-size:14px;flex:0 0 auto}
+.sheet h4{font:700 16px var(--display);margin:16px 0 8px}
+.ecats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px 8px}.ecats::-webkit-scrollbar{display:none}
+.ecats button{flex:0 0 auto;min-height:40px;padding:0 15px;border-radius:20px;background:var(--well,#f4f1ec);font:700 14px var(--display);color:var(--ink2)}
+.ecats button.on{background:var(--ink);color:#fff}
+.plus{width:46px;height:46px;border-radius:50%;background:var(--yellow);font-size:24px;font-weight:600;flex:0 0 auto;display:grid;place-items:center}
+.el.off{opacity:.5}.el.off .plus{display:none}
+.sheet .ft{padding:12px 20px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.sheet .ft .sum{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;margin-bottom:10px}.sheet .ft .sum b{font:800 24px var(--display);letter-spacing:-.02em}
+.sheet .ft .diff{color:var(--amber);font-size:14px;font-weight:700;margin:-4px 0 10px}
+.sheet .ft .acts{margin-top:0}.sheet .ft .btn[disabled]{opacity:.4}
+</style>
+<link rel="stylesheet" href="glass.css">
+</head>
+<body>
+<div class="wrap">
+<header class="sh-top"><div class="ttl"><div class="mark">Fray<span>Order</span></div><h1>Floor</h1></div><span class="me"><span id="ini">A</span><b id="me"></b></span></header>
+<main id="app"></main>
+<p class="demo">Concept · pretend café · no real money · <a href="hub.html">Presenter</a></p>
+</div>
+<div class="scrim" id="scrim"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Edit order"></div>
+<script src="shared.js"></script><script src="presenter.js" defer></script><script src="lang.js" defer></script>
+<script>
+const $=id=>document.getElementById(id);
+const ME=new URLSearchParams(location.search).get('w')||'Amina';
+$('me').textContent=ME; $('ini').textContent=ME[0];
+let declining=null, ed=null; // ed: the order being edited {id, lines, cat, msg}
+const REASONS=['A dish has run out','Wrong table','Duplicate order','Other'];
+const IC={
+ phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/></svg>',
+ card:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6 15h4"/></svg>',
+ cash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/></svg>',
+ later:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ calm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.5 3.5 1.5 3.5-1.5 3.5-1.5"/></svg>'
+};
+function chip(o){
+  const bal=KW.balance(o);
+  if(o.paid)return `<span class="pay ok">${IC.check}Paid · ${METHOD[o.method]}</span>`+(bal?`<span class="pay mob">${bal>0?'Collect '+tsh(bal)+' more':'Give back '+tsh(-bal)}</span>`:'');
+  const m=o.plan;
+  if(m==='cash')return `<span class="pay cash">${IC.cash}Cash</span>`;
+  if(m==='card')return `<span class="pay card">${IC.card}Card</span>`;
+  if(m==='end')return `<span class="pay">${IC.later}Pay at the end</span>`;
+  return `<span class="pay mob">${IC.phone}${METHOD[m]}</span>`;
+}
+const dishes=o=>`<div class="dishes">${o.lines.map(l=>`<div class="dl ${l.gone?'gone':''}"><img src="${pic(ALL[l.id])}" alt=""><span class="q">${l.qty}×</span><span class="n">${ALL[l.id].n}${l.note?`<small>${l.note}</small>`:''}${l.ask&&!l.gone?`<span class="ask">${esc(l.ask)}</span>`:''}</span></div>`).join('')}</div>`;
+const goneNames=o=>o.lines.filter(l=>l.gone).map(l=>ALL[l.id].n);
+const ago=o=>{const m=Math.floor((Date.now()-o.t)/60000);return m<1?'Just now':m+' min';};
+function card(o,kind){
+  let acts='';
+  if(kind==='pending') acts=declining===o.id
+    ? `<p class="hint">Why can't you take it? The guest is told and is not charged.</p><div class="why">${REASONS.map(r=>`<button data-a="decline" data-id="${o.id}" data-r="${r}">${r}</button>`).join('')}<button class="back" data-a="nodecline">Back</button></div>`
+    : `<div class="acts"><button class="btn no" data-a="askdecline" data-id="${o.id}">Reject</button><button class="btn g ed" data-a="edit" data-id="${o.id}">Edit</button><button class="btn k" data-a="accept" data-id="${o.id}">${IC.check}Accept</button></div>
+       <p class="hint"><b>Go to ${KW.label(o)} and check the order with ${o.name||'the guest'}.</b> The kitchen starts only after you accept. ${KW.mobile(o.plan)?'The guest approves '+METHOD[o.plan]+' on their phone after you accept.':o.plan==='cash'?'Collect cash at the table.':o.plan==='card'?'Bring the card machine.':'The guest pays when they finish.'}</p>`;
+  if(kind==='kitchen'){const g=goneNames(o);acts=(g.length?`<p class="alert">Kitchen: ${g.join(', ')} has run out. Change it with ${o.name||'the guest'}.</p>`:'')+`<div class="acts"><button class="btn ${g.length?'y':'g'}" data-a="edit" data-id="${o.id}">${g.length?'Change the dish':'Edit order'}</button></div>`;}
+  if(kind==='bal'){const b=KW.balance(o);acts=`<div class="acts"><button class="btn k" data-a="settle" data-id="${o.id}">${IC.check}${b>0?'Collected '+tsh(b):'Gave back '+tsh(-b)}</button></div><p class="hint">The order changed after it was paid.</p>`;}
+  if(kind==='cancel'){const b=KW.balance(o);acts=`<p class="alert">Kitchen cancelled this order: ${esc(o.reason)}. Tell ${o.name||'the guest'}.</p><div class="acts"><button class="btn k" data-a="told" data-id="${o.id}">${IC.check}${b<0?'Gave back '+tsh(-b):'Guest told'}</button></div>`;}
+  if(kind==='pay') acts=`<div class="acts"><button class="btn g" data-a="paid" data-m="cash" data-id="${o.id}">${IC.cash}Cash received</button><button class="btn k" data-a="paid" data-m="card" data-id="${o.id}">${IC.card}Card paid</button></div>`;
+  if(kind==='serve') acts=`<div class="acts"><button class="btn y" data-a="served" data-id="${o.id}">${IC.check}Served</button></div>`;
+  const st=kind==='kitchen'?`<span class="status ${o.status==='making'?'mk':''}"><i></i>${o.status==='new'?'Kitchen to start':'Being made'}</span>`:'';
+  return `<article class="card ${kind==='pending'||kind==='cancel'?'hot':''} ${kind==='kitchen'&&!goneNames(o).length?'compact':''}"><div class="tk-head"><b>${KW.label(o)}</b><span class="t">${ago(o)}</span></div>${o.name?`<p class="gn">${o.name}</p>`:''}${dishes(o)}
+    <div class="meta">${chip(o)}${st}${o.waiter&&o.waiter!==ME?`<span class="pay">${o.waiter}</span>`:''}${kind==='cancel'?'':`<span class="total num">${tsh(o.total)}</span>`}</div>${acts}</article>`;
+}
+function sec(title,list,kind,empty){return `<section><div class="sec"><h2>${title}</h2><span class="cnt ${list.length?'':'z'}">${list.length}</span></div>${list.length?list.map(o=>card(o,kind)).join(''):`<p class="empty">${IC.calm}${empty}</p>`}</section>`;}
+function render(){
+  const O=KW.state().orders.filter(o=>o.table!=='C'||o.status==='pending'), by=f=>O.filter(f).sort((a,b)=>a.t-b.t);
+  const pending=by(o=>o.status==='pending');
+  const pay=by(o=>!o.paid&&!['pending','declined'].includes(o.status)&&(o.plan==='cash'||o.plan==='card'||(o.plan==='end'&&o.status==='served')));
+  const serve=by(o=>o.status==='ready'&&o.table!=='C');
+  const kitchen=by(o=>['new','making'].includes(o.status)).sort((a,b)=>goneNames(b).length-goneNames(a).length);
+  // money is settled once, after any sold-out dish has been changed with the guest
+  const bal=by(o=>KW.balance(o)!==0&&o.status!=='declined'&&!(KW.canEdit(o)&&goneNames(o).length));
+  // the kitchen could not make it: the waiter tells the guest (and gives back anything paid), once
+  const cancelled=KW.state().orders.filter(o=>o.status==='declined'&&o.by==='kitchen'&&!o.told).sort((a,b)=>a.cancelledAt-b.cancelledAt);
+  $('app').innerHTML=(cancelled.length?sec('Cancelled by the kitchen',cancelled,'cancel',''):'')+sec('New orders',pending,'pending','No orders waiting')+sec('Ready to serve',serve,'serve','Nothing ready yet')+sec('Take payment',pay,'pay','No bills to collect')+(bal.length?sec('Changed after paying',bal,'bal',''):'')+sec('In the kitchen',kitchen,'kitchen','Kitchen is clear');
+}
+/* ---------- edit an order: change amounts, remove, add from the menu ---------- */
+function openEdit(id){const o=KW.state().orders.find(x=>x.id===id); if(!o||!KW.canEdit(o))return; ed={id,lines:o.lines.map(l=>({...l})),cat:0,msg:''}; drawEdit(); $('scrim').classList.add('on'); $('sheet').classList.add('on');}
+function closeEdit(){ed=null; $('scrim').classList.remove('on'); $('sheet').classList.remove('on');}
+function drawEdit(){
+  const o=KW.state().orders.find(x=>x.id===ed.id), so=KW.state().soldOut||{}, total=KW.total(ed.lines);
+  const sig=L=>JSON.stringify(L.map(l=>[l.id,l.note||'',l.qty,(l.ask||'').trim()])), same=sig(ed.lines)===sig(o.lines);
+  const none=!ed.lines.some(l=>!l.gone&&l.qty>0), paid=o.paid?(o.paidTotal??o.total):null, diff=paid==null?0:total-paid;
+  const keep=$('sheet').querySelector('.bd')?.scrollTop||0;
+  $('sheet').innerHTML=`<div class="hd"><h3>Edit ${KW.label(o)}</h3><p>${o.name?o.name+' · ':''}${o.status==='pending'?'not sent to the kitchen yet':'the kitchen sees every change'}</p></div>
+  <div class="bd">${ed.lines.map((l,i)=>{const it=ALL[l.id];return l.gone
+      ?`<div class="el gone"><img src="${pic(it)}" alt=""><span class="n"><b>${it.n}</b><small class="oos">Out of stock</small></span><button class="rm" data-e="del" data-i="${i}">Remove</button></div>`
+      :`<div class="el"><img src="${pic(it)}" alt=""><span class="n">${it.n}<small>${[l.note,tsh(l.price)].filter(Boolean).join(' · ')}</small></span><span class="step"><button data-e="dec" data-i="${i}" aria-label="One less ${it.n}">−</button><span>${l.qty}</span><button data-e="inc" data-i="${i}" aria-label="One more ${it.n}">+</button></span><input class="elask" data-ask="${i}" maxlength="120" placeholder="Note: allergy, remove, add" aria-label="Note for ${it.n}" value="${esc(l.ask||'')}"></div>`;}).join('')}
+    <h4>Add a dish</h4>
+    <div class="ecats">${MENU.map((s,i)=>`<button data-e="cat" data-i="${i}" class="${i===ed.cat?'on':''}">${s.c.split(' ')[0]}</button>`).join('')}</div>
+    ${MENU[ed.cat].items.map(it=>`<div class="el ${so[it.id]?'off':''}"><img src="${pic(it)}" alt=""><span class="n">${it.n}<small>${so[it.id]?'Finished today':tsh(it.p)}</small></span><button class="plus" data-e="add" data-id="${it.id}" aria-label="Add ${it.n}">+</button></div>`).join('')}
+  </div>
+  <div class="ft"><div class="sum"><span>Total</span><b class="num">${tsh(total)}</b></div>
+    ${diff?`<p class="diff">${diff>0?'Already paid '+tsh(paid)+' · collect '+tsh(diff)+' more':'Already paid '+tsh(paid)+' · give back '+tsh(-diff)}</p>`:''}
+    ${ed.msg?`<p class="diff">${ed.msg}</p>`:none?`<p class="diff">Nothing left on the order. Add a dish, or cancel and reject the order.</p>`:''}
+    <div class="acts"><button class="btn g ed" data-e="cancel">Cancel</button><button class="btn k" data-e="save" ${same||none?'disabled':''}>${IC.check}Save changes</button></div></div>`;
+  $('sheet').querySelector('.bd').scrollTop=keep;
+}
+$('scrim').onclick=closeEdit;
+$('sheet').addEventListener('input',e=>{const f=e.target.closest('[data-ask]'); if(!f||!ed)return; ed.lines[+f.dataset.ask].ask=f.value; const o=KW.state().orders.find(x=>x.id===ed.id), sig=L=>JSON.stringify(L.map(l=>[l.id,l.note||'',l.qty,(l.ask||'').trim()])); $('sheet').querySelector('[data-e=save]').disabled=sig(ed.lines)===sig(o.lines);});
+$('sheet').addEventListener('click',e=>{
+  const b=e.target.closest('[data-e]'); if(!b||!ed)return; const a=b.dataset.e, i=+b.dataset.i;
+  if(a==='cancel')return closeEdit();
+  if(a==='cat')ed.cat=i;
+  else if(a==='inc')ed.lines[i].qty++;
+  else if(a==='dec'){if(--ed.lines[i].qty<1)ed.lines.splice(i,1);}
+  else if(a==='del')ed.lines.splice(i,1);
+  else if(a==='add'){const it=ALL[b.dataset.id], l=ed.lines.find(x=>x.id===it.id&&!x.note&&!x.gone); if(l)l.qty++; else ed.lines.push({id:it.id,qty:1,note:'',price:it.p});}
+  else if(a==='save'){if(KW.editOrder(ed.id,ed.lines,ME)){closeEdit();return render();} ed.msg='This order is already ready, so it can no longer be changed.';}
+  drawEdit();
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]'); if(!b)return; const a=b.dataset.a, id=b.dataset.id, now=Date.now();
+  if(a==='edit')return openEdit(id);
+  if(a==='askdecline'){declining=id;return render();}
+  if(a==='nodecline'){declining=null;return render();}
+  KW.update(id,o=>{
+    if(a==='accept'&&o.status==='pending'){o.status='new';o.waiter=ME;o.acceptedAt=now;}
+    else if(a==='decline'&&o.status==='pending'){o.status='declined';o.waiter=ME;o.reason=b.dataset.r;}
+    else if(a==='paid'&&!o.paid&&o.status!=='declined'){o.paid=true;o.method=b.dataset.m;o.paidTotal=o.total;}
+    else if(a==='settle'&&o.paid){o.paidTotal=o.total;}
+    else if(a==='told'&&o.by==='kitchen'){o.told=true;if(o.paid){o.refunded=(o.paidTotal==null?o.total:o.paidTotal)-o.total;o.paidTotal=o.total;}}
+    else if(a==='served'&&o.status==='ready'){o.status='served';o.servedAt=now;}
+  });
+  declining=null; render();
+});
+KW.onChange(()=>{render();if(ed){const o=KW.state().orders.find(x=>x.id===ed.id);if(!o||!KW.canEdit(o))closeEdit();}}); setInterval(render,10000); render();
+</script>
+</body>
+</html>

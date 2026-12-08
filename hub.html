@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8"><meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FrayOrder"><meta name="apple-mobile-web-app-status-bar-style" content="default"><script src="pwa.js" defer></script>
+<title>FrayOrder · presenter</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--bg:#fbf6ee;--card:#fff;--ink:#111113;--ink2:#3a3a3e;--muted:#7c7c82;--line:rgba(17,17,19,.08);--yellow:#ffc72c;--soft:#fff3cf;
+  --font:"Inter",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--display:"Sora","Inter",-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font:400 16px/1.4 var(--font);-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{display:flex;align-items:center;justify-content:space-between;min-height:76px}
+.mark{font:800 20px var(--display);letter-spacing:-.03em}.mark span{color:#b7860b}
+.head{padding:18px 0 26px}
+.head h1{font:800 clamp(36px,5vw,58px)/1 var(--display);letter-spacing:-.05em}
+.head p{color:var(--muted);margin-top:8px}
+.stage{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start;padding-bottom:40px}
+.view{position:relative;border-radius:28px;background:var(--card);box-shadow:0 20px 50px -34px rgba(60,40,10,.35);overflow:hidden;height:calc(100svh - 74px);min-height:560px}
+.view.phone{background:radial-gradient(120% 80% at 50% 0%,#f4ece0 0%,#e9dfd0 100%)}
+.bar{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:14px;padding:4px;border-radius:20px;background:#f4f1ec}
+.bar button{display:inline-flex;justify-content:center;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:16px;font:700 13px var(--display);color:var(--muted)}
+.bar button svg{width:16px;height:16px}
+.bar button.on{background:var(--ink);color:#fff}
+.pane{position:absolute;inset:0}
+.pane[hidden]{display:none}
+.pane>iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.view.phone .pane{display:grid;place-items:center}
+.view.phone .pane[hidden]{display:none}
+/* iPhone (17 Pro size: 402 x 874) */
+.dev{position:absolute;left:50%;top:50%;width:420px;height:892px;border-radius:68px;padding:9px;transform-origin:center center;
+  background:linear-gradient(145deg,#8d8a86 0%,#d9d6d1 18%,#6f6c68 45%,#c9c6c1 75%,#7c7974 100%);
+  box-shadow:0 0 0 1px rgba(0,0,0,.35),0 50px 90px -40px rgba(40,25,5,.55),0 18px 30px -18px rgba(0,0,0,.35)}
+.dev::before,.dev::after{content:"";position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#5d5a56,#bfbcb7)}
+.dev::before{left:-4px;top:190px;height:64px;box-shadow:0 84px 0 #8a8783}
+.dev::after{right:-4px;top:250px;height:104px}
+.scr{position:relative;width:100%;height:100%;border-radius:59px;overflow:hidden;background:#000;box-shadow:inset 0 0 0 3px #000}
+.scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:56px;background:#fbf6ee}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:124px;height:36px;border-radius:20px;background:#000;z-index:3}
+.sbar{position:absolute;top:0;left:0;right:0;height:54px;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:4px 34px 0 44px;font:600 16px -apple-system,"SF Pro Text","Inter",sans-serif;color:#111;pointer-events:none}
+.sbar .r{display:flex;align-items:center;gap:6px}
+.sbar svg{height:12px}
+.home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:140px;height:5px;border-radius:3px;background:rgba(0,0,0,.75);z-index:3;pointer-events:none}
+.side{padding:22px;border-radius:28px;background:var(--card);box-shadow:0 20px 50px -34px rgba(60,40,10,.35);position:sticky;top:20px}
+.side h2{font:700 18px var(--display);letter-spacing:-.02em;margin:0 4px 12px}
+.tabs{display:grid;gap:4px}
+.tabs button{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 14px;border-radius:16px;font-weight:600;color:var(--ink2);text-align:left}
+.tabs button svg{width:22px;height:22px;flex:0 0 auto;color:var(--muted)}
+.tabs button small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.tabs button:hover{background:#f6f2ea}
+.tabs button[aria-selected=true]{background:var(--soft);color:var(--ink)}
+.tabs button[aria-selected=true] svg{color:var(--ink)}
+.acts{display:grid;gap:6px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.open{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:26px;background:var(--ink);color:#fff;font:700 15px var(--display)}
+.open svg{width:16px;height:16px}
+.rest{margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.rest select{width:100%;height:48px;border:0;border-radius:16px;padding:0 14px;background:#f4f1ec;font:700 15px var(--display);color:var(--ink);-webkit-appearance:none;appearance:none;outline:none;cursor:pointer}
+.rest select:focus-visible{box-shadow:inset 0 0 0 2px var(--ink)}
+.addr{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin-top:8px;border-radius:24px;background:#ffc72c;color:#111;font:700 15px var(--display)}
+.rmr[hidden]{display:none}
+.rmr{display:block;margin:6px auto 0;min-height:36px;color:var(--muted);font-weight:600;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.scrim{position:fixed;inset:0;z-index:200;background:rgba(17,17,19,.36);display:none;place-items:center;padding:16px}
+.scrim.on{display:grid}
+.dlg{width:min(100%,560px);max-height:calc(100svh - 32px);display:flex;flex-direction:column;border-radius:30px;background:#fffdf8;box-shadow:0 40px 90px -40px rgba(0,0,0,.6)}
+.dlg .hd{padding:24px 24px 4px}.dlg h3{font:800 26px/1.1 var(--display);letter-spacing:-.04em}.dlg .hd p{color:var(--muted);font-size:14px;margin-top:6px}
+.dlg .bd{padding:10px 24px;overflow:auto;flex:1}
+.dlg .ft{display:flex;gap:10px;padding:14px 24px 22px;border-top:1px solid var(--line)}
+.fld{display:block;margin-top:12px}.fld>span{display:block;font-weight:700;font-size:14px;margin:0 2px 6px}.fld>span small{font-weight:500;color:var(--muted)}
+.fld input,.fld textarea{width:100%;border:0;border-radius:16px;padding:0 14px;height:52px;background:#f4f1ec;font:600 16px var(--font);color:var(--ink);outline:none}
+.fld textarea{height:88px;padding:12px 14px;resize:vertical}
+.fld input:focus,.fld textarea:focus{box-shadow:inset 0 0 0 2px var(--ink)}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+.more{margin-top:14px}.more summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--ink2);min-height:36px}
+.pbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:16px;background:#f4f1ec;font-weight:700;cursor:pointer;position:relative}.pbtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.b{flex:1;min-height:56px;border-radius:28px;font:700 16px var(--display)}.b.k{background:var(--ink);color:#fff}.b.g{flex:0 0 auto;padding:0 22px;background:#f4f1ec}.b[disabled]{opacity:.4;cursor:default}
+.err{color:#d70015;font-weight:700;font-size:14px;margin-top:12px;min-height:20px}
+.wait{text-align:center;padding:34px 0 26px}.wait b{display:block;font:800 22px var(--display);letter-spacing:-.03em;margin-top:18px}.wait span{color:var(--muted)}
+.spin{width:54px;height:54px;margin:0 auto;border-radius:50%;border:5px solid #f1ece4;border-top-color:var(--ink);animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.rc{font:700 15px var(--display);margin:16px 0 6px;color:#7a5600}
+.ri{display:grid;grid-template-columns:28px minmax(0,1fr) 124px;align-items:center;gap:10px;padding:6px 0}
+.ri input[type=checkbox]{width:22px;height:22px;accent-color:#111}
+.ri .n{font-weight:600;line-height:1.2;overflow-wrap:anywhere}.ri .n small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.ri .pr{height:44px;border:0;border-radius:12px;padding:0 10px;background:#f4f1ec;font:700 15px var(--display);text-align:right;width:100%;outline:none}
+.ri .pr:focus{box-shadow:inset 0 0 0 2px var(--ink)}
+.ri.miss .pr{background:#fdecee;box-shadow:inset 0 0 0 2px rgba(215,0,21,.5)}
+.ri.off{opacity:.45}
+.sumr{font-weight:700;font-size:14px;color:var(--ink2);margin-top:4px}
+#reset{min-height:44px;color:var(--ink2);font-weight:600;font-size:14px}
+#reset:hover{text-decoration:underline}
+/* Desktop mode: the screen fills the whole window, like opening it on its own */
+body.full{overflow:hidden}
+body.full .view{position:fixed;inset:0;height:auto;border-radius:0;z-index:50;box-shadow:none}
+.fz{display:none}
+body.full .fz{display:flex;position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:60;flex-direction:column;gap:4px;padding:6px;border-radius:22px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 14px 36px -18px rgba(0,0,0,.35)}
+.fz button{display:flex;flex-direction:column;align-items:center;gap:3px;width:64px;padding:9px 0 7px;border-radius:16px;font:700 11px var(--font);color:#6e6e73}
+.fz button:hover{background:rgba(17,17,19,.05);color:#111}
+.fz button.on{background:var(--yellow);color:#111}
+.fz button svg{width:22px;height:22px}
+.fz .ph{margin-top:4px;padding-top:9px;border-top:1px solid rgba(17,17,19,.07);border-radius:0 0 16px 16px}
+body.full .view iframe{padding-left:0}
+.hb{display:flex;align-items:baseline;gap:14px;padding:16px 0 14px}.hb .mark{margin:0}.hb-t{font:800 20px var(--display);letter-spacing:-.03em}.hb-k{margin-left:auto;color:var(--muted);font-size:13px;font-weight:600}
+.sbar{color:#fff!important;mix-blend-mode:difference}
+.demo{text-align:center;color:var(--muted);font-size:12px;padding:0 0 26px}
+@media (max-width:860px){
+  .stage{grid-template-columns:1fr}
+  .side{order:-1;position:static;padding:10px}
+  .side h2{display:none}
+  .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tabs button{flex-direction:column;justify-content:center;gap:4px;min-height:64px;padding:6px 2px;font-size:13px;text-align:center}
+  .tabs button small{display:none}
+  .acts{grid-template-columns:1fr auto;align-items:center;margin-top:8px;padding-top:8px}
+  .open{min-height:44px;font-size:14px}
+
+}
+@media (max-width:480px){.wrap{padding:0 16px}.view{height:calc(100svh - 150px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hb"><div class="mark">Fray<span>Order</span></div><span class="hb-t">Presenter</span><span class="hb-k">1–4 screens · P phone · D desktop</span></header>
+<div class="head" hidden><h1>Presenter</h1><p>Kahawa &amp; Waffle · order on the guest phone, then switch to the waiter and kitchen. Keys 1–4 switch screens, P and D switch phone and desktop.</p></div>
+<div class="stage">
+  <aside class="side">
+    <div class="rest"><h2>Restaurant</h2>
+      <select id="venue" aria-label="Restaurant in use"></select>
+      <button class="addr" id="addRest">+ Add a restaurant</button>
+      <button class="rmr" id="rmRest" hidden>Remove this restaurant</button>
+    </div>
+    <h2>Screens</h2>
+    <div class="tabs" role="tablist" aria-label="Screens">
+      <button role="tab" aria-selected="true" data-s="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/></svg><span>Guest<small>FrayMenu · Table 5</small></span></button>
+      <button role="tab" aria-selected="false" data-s="w"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>Waiter<small>Accept and take payment</small></span></button>
+      <button role="tab" aria-selected="false" data-s="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h13a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M16 12h5M8 4c0 2 2 2 2 4M12 4c0 2 2 2 2 4"/></svg><span>Kitchen<small>Start, ready, served</small></span></button>
+      <button role="tab" aria-selected="false" data-s="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg><span>Manager<small>Sales, tables, menu</small></span></button>
+    </div>
+
+    <div class="bar" role="group" aria-label="View"><button data-mode="phone" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/></svg>Phone</button><button data-mode="desktop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Desktop</button></div>
+    <div class="acts">
+      <a class="open" id="open" href="index.html?t=T5" target="_blank" rel="noopener">Open in new tab<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h6v6m-1-5-7 7M10 6H6a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4"/></svg></a>
+      <button id="reset">Start fresh</button>
+    </div>
+  </aside>
+  <div class="view phone" id="view">
+    <div class="pane" id="pane"></div>
+    <nav class="fz" id="fz" aria-label="Switch screen"></nav>
+
+  </div>
+</div>
+<p class="demo">Concept · pretend café · no real money</p>
+</div>
+<div class="scrim" id="imp"><div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-label="Add a restaurant"></div></div>
+<script src="shared.js"></script>
+<script>
+const SRC={g:'index.html?t=T5',w:'waiter.html',k:'kitchen.html',m:'manager.html'}, TITLE={g:'Guest phone',w:'Waiter phone',k:'Kitchen screen',m:'Manager'};
+const DEFAULT={g:'phone',w:'phone',k:'desktop',m:'desktop'};
+const tabs=[...document.querySelectorAll('[data-s]')], view=document.getElementById('view'), pane=document.getElementById('pane');
+const q=new URLSearchParams(location.search);
+let cur=q.get('s')||'g', mode={}; try{cur=q.get('s')||sessionStorage.getItem('hub-tab')||'g';mode=JSON.parse(sessionStorage.getItem('hub-mode')||'{}');}catch{}
+if(q.get('mode'))mode[cur]=q.get('mode');
+const time=()=>new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/i,'');
+const STATUS=`<div class="sbar"><span class="t">${time()}</span><span class="r"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.5c2.4 0 4.6.9 6.2 2.5l1.3-1.3A10.6 10.6 0 0 0 8 .6 10.6 10.6 0 0 0 .5 3.7L1.8 5A8.7 8.7 0 0 1 8 2.5zm0 3.8c1.4 0 2.6.5 3.6 1.4l1.3-1.3A7 7 0 0 0 8 4.4a7 7 0 0 0-4.9 2l1.3 1.3c1-.9 2.2-1.4 3.6-1.4zM8 10.2l2.2-2.2a3.1 3.1 0 0 0-4.4 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" opacity=".5"/></svg></span></div>`;
+function fit(){const d=pane.querySelector('.dev');if(!d)return;const s=Math.min(1.15,(view.clientHeight-28)/892,(view.clientWidth-40)/420);
+  // whole-pixel position so the scaled phone stays crisp (no half-pixel blur)
+  d.style.transformOrigin='0 0';d.style.left=Math.round((pane.clientWidth-420*s)/2)+'px';d.style.top=Math.round((pane.clientHeight-892*s)/2)+'px';d.style.transform=`scale(${s})`;}
+function render(){
+  const m=mode[cur]||DEFAULT[cur];
+  view.classList.toggle('phone',m==='phone'); document.body.classList.toggle('full',m==='desktop');
+  document.getElementById('fz').innerHTML=tabs.map(t=>`<button data-go="${t.dataset.s}" class="${t.dataset.s===cur?'on':''}">${t.querySelector('svg').outerHTML}${t.dataset.s==='g'?'Guest':t.dataset.s==='w'?'Waiter':t.dataset.s==='k'?'Kitchen':'Manager'}</button>`).join('')+`<button class="ph" data-mode="phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/></svg>Phone</button>`;
+  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
+  pane.innerHTML=m==='phone'
+    ? `<div class="dev"><div class="scr"><div class="island"></div>${STATUS}<iframe id="frame" src="${SRC[cur]+(SRC[cur].includes('?')?'&':'?')+'inset=50'}" title="${TITLE[cur]}"></iframe><div class="home"></div></div></div>`
+    : `<iframe id="frame" src="${SRC[cur]+(cur==='g'?'':'?rail=1')}" title="${TITLE[cur]}"></iframe>`;
+  fit();
+}
+function show(s){
+  cur=s; tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.s===s));
+  document.getElementById('open').href=SRC[s];
+  // Installed on a phone there is no browser to open a tab in: open the screen itself, full screen, with its switcher.
+  if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true){const o=document.getElementById('open');o.removeAttribute('target');o.firstChild.textContent='Open full screen';}
+  try{sessionStorage.setItem('hub-tab',s);}catch{}
+  render();
+}
+tabs.forEach(t=>t.onclick=()=>show(t.dataset.s));
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode[cur]=b.dataset.mode;try{sessionStorage.setItem('hub-mode',JSON.stringify(mode));}catch{}render();});
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||/input|textarea|select/i.test(e.target.tagName)||document.getElementById('imp').classList.contains('on'))return;const s={'1':'g','2':'w','3':'k','4':'m'}[e.key];if(s)show(s);if(e.key==='p'){mode[cur]='phone';render();}if(e.key==='d'){mode[cur]='desktop';render();}});
+addEventListener('resize',fit);
+document.getElementById('fz').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)return show(g.dataset.go);const ph=e.target.closest('[data-mode]');if(ph){mode[cur]='phone';try{sessionStorage.setItem('hub-mode',JSON.stringify(mode));}catch{}render();}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('full')){mode[cur]='phone';render();}});
+setInterval(()=>{const t=pane.querySelector('.sbar .t');if(t)t.textContent=time();},20000);
+show(cur);
+document.getElementById('reset').onclick=()=>{KW.reset();KW.state();render();};
+
+/* ---------- restaurants: switch between the sample café and a restaurant's own menu, and add one on the spot ---------- */
+const $=id=>document.getElementById(id);
+function drawVenues(){
+  $('venue').innerHTML=`<option value="">Kahawa &amp; Waffle (our demo)</option>`+VENUES.list().map(v=>`<option value="${v.id}" ${v.id===VENUE.id?'selected':''}>${esc(v.name)}</option>`).join('');
+  $('rmRest').hidden=!VENUE.id; document.title='FrayOrder · '+VENUE.name;
+}
+$('venue').onchange=e=>{VENUES.use(e.target.value);location.reload();};
+let sureRm=false;
+$('rmRest').onclick=()=>{if(!sureRm){sureRm=true;$('rmRest').textContent='Tap again to remove '+VENUE.name+' and its orders';setTimeout(()=>{sureRm=false;$('rmRest').textContent='Remove this restaurant';},4000);return;}
+  VENUES.remove(VENUE.id);location.reload();};
+drawVenues();
+
+let imp=null; // {step:'ask'|'wait'|'check', photos:[], job, menu, timer}
+const DRINK=/drink|beverage|coffee|tea\b|juice|smoothie|shake|soda|water|wine|beer|cocktail|mocktail|vinywaji|kahawa|chai|bia/i;
+function openImp(){imp={step:'ask',photos:[]};drawImp();$('imp').classList.add('on');setTimeout(()=>$('iName')&&$('iName').focus(),50);}
+function closeImp(){if(imp&&imp.timer)clearInterval(imp.timer);imp=null;$('imp').classList.remove('on');}
+function drawImp(){
+  if(imp.step==='ask') $('dlg').innerHTML=`<div class="hd"><h3>Add a restaurant</h3><p>We look for their menu online and fill the app with their dishes and prices.</p></div>
+   <div class="bd"><div class="two"><label class="fld"><span>Restaurant name</span><input id="iName" maxlength="80" placeholder="For example: Wafflys"></label>
+     <label class="fld"><span>City</span><input id="iCity" maxlength="60" value="Dar es Salaam"></label></div>
+     <details class="more"><summary>No menu online? Use a link, a photo or text</summary>
+       <label class="fld"><span>Link to their menu <small>(website, Instagram, delivery app)</small></span><input id="iUrl" inputmode="url" placeholder="wafflys.com/menu"></label>
+       <label class="fld"><span>Photos of the paper menu</span><span class="pbtn"><span id="iPhN">Take or choose photos</span><input type="file" id="iPh" accept="image/*" multiple></span></label>
+       <label class="fld"><span>Or paste the menu text</span><textarea id="iTxt" placeholder="Dish name, price on each line"></textarea></label></details>
+     <p class="err" id="iErr"></p></div>
+   <div class="ft"><button class="b g" id="iCancel">Cancel</button><button class="b k" id="iGo">Find their menu</button></div>`;
+  else if(imp.step==='wait') $('dlg').innerHTML=`<div class="bd"><div class="wait"><div class="spin"></div><b id="wNote">Reading their menu…</b><span id="wSec">0 s · usually one to three minutes</span></div></div>
+   <div class="ft"><button class="b g" id="iCancel">Hide</button></div>`;
+  else { const m=imp.menu; let k=0;
+   $('dlg').innerHTML=`<div class="hd"><h3>Check their menu</h3><p>Untick anything to leave out. A dish with no price found is in red: type the price or leave it out. Prices are never guessed.</p>
+     <label class="fld"><span>Name on the screens</span><input id="cName" maxlength="60" value="${esc(m.venueName)}"></label></div>
+   <div class="bd" id="cList">${m.categories.map((c,ci)=>`<p class="rc">${esc(c.name)}</p>`+c.items.map((it,ii)=>{const miss=it.price_tzs==null;return `<label class="ri ${miss?'miss off':''}" data-r="${ci}:${ii}"><input type="checkbox" ${miss?'':'checked'} aria-label="Include ${esc(it.name)}"><span class="n">${esc(it.name)}<small>${miss?'No price found':esc(it.description||'')}</small></span><input class="pr" inputmode="numeric" value="${miss?'':it.price_tzs.toLocaleString('en-US')}" placeholder="TSh" aria-label="Price of ${esc(it.name)}"></label>`;}).join('')).join('')}</div>
+   <div class="ft" style="flex-wrap:wrap"><p class="sumr" id="cSum" style="flex:1 0 100%"></p><button class="b g" id="iCancel">Cancel</button><button class="b k" id="cGo">Create their demo</button></div>`;
+   sumImp(); }
+  $('iCancel').onclick=closeImp;
+  if(imp.step==='ask'){
+    $('iPh').onchange=async e=>{imp.photos=[];for(const f of [...e.target.files].slice(0,8)){try{imp.photos.push(await shrink(f));}catch{}} $('iPhN').textContent=imp.photos.length?imp.photos.length+' photo'+(imp.photos.length>1?'s':'')+' added':'Take or choose photos';};
+    $('iGo').onclick=startImp; $('dlg').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')startImp();};
+  }
+  if(imp.step==='check'){ $('cList').oninput=e=>{const r=e.target.closest('.ri'); if(!r)return; const box=r.querySelector('[type=checkbox]'), pr=r.querySelector('.pr'), p=+pr.value.replace(/[^\d]/g,'');
+      if(e.target===pr){box.checked=p>0;} r.classList.toggle('off',!box.checked); r.classList.toggle('miss',!(p>0)); sumImp();};
+    $('cGo').onclick=createVenue; }
+}
+function picked(){return [...document.querySelectorAll('#cList .ri')].map(r=>{const [ci,ii]=r.dataset.r.split(':').map(Number);return {ci,ii,on:r.querySelector('[type=checkbox]').checked,p:+r.querySelector('.pr').value.replace(/[^\d]/g,'')};});}
+function sumImp(){const P=picked(), ok=P.filter(x=>x.on&&x.p>0).length, noPrice=P.filter(x=>x.on&&!(x.p>0)).length;
+  $('cSum').textContent=ok+' of '+P.length+' dishes go in'+(noPrice?' · '+noPrice+' ticked without a price will be left out':''); $('cGo').disabled=!ok;}
+// A menu photo is sent small enough to read quickly: longest side 2000 px, JPEG.
+function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,2000/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.85));};im.onerror=()=>{URL.revokeObjectURL(u);rej();};im.src=u;});}
+async function startImp(){
+  const body={name:$('iName').value,city:$('iCity').value,url:$('iUrl').value,text:$('iTxt').value,photos:imp.photos};
+  if(!body.name.trim()&&!body.url.trim()&&!body.text.trim()&&!body.photos.length)return $('iErr').textContent='Type the restaurant name, a link, or add a photo of the menu.';
+  $('iGo').disabled=true; $('iErr').textContent='';
+  let r; try{r=await fetch('api/import',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});}catch{r=null;}
+  const j=r?await r.json().catch(()=>({})):{};
+  if(!r||!r.ok){$('iGo').disabled=false;return $('iErr').textContent=j.error||'The laptop helper is not running, so the menu cannot be searched right now.';}
+  imp.keep=body; imp.step='wait'; imp.job=j.id; drawImp();
+  imp.timer=setInterval(async()=>{ if(!imp)return; let s; try{s=await (await fetch('api/import/'+imp.job)).json();}catch{return;}
+    if(!imp)return; if($('wSec')){$('wSec').textContent=s.seconds+' s · usually one to three minutes'; $('wNote').textContent=s.note||'Reading their menu…';}
+    if(s.state==='reading')return; clearInterval(imp.timer); imp.timer=null;
+    if(s.state==='done'){imp.step='check';imp.menu=s.menu;imp.seconds=s.seconds;drawImp();}
+    else{imp.step='ask';drawImp();$('iName').value=imp.keep.name;$('iCity').value=imp.keep.city;$('iUrl').value=imp.keep.url;$('iTxt').value=imp.keep.text;$('iErr').textContent=s.error||'Their menu could not be read.';}
+  },1500);
+}
+function createVenue(){
+  const use=new Map(picked().filter(x=>x.on&&x.p>0).map(x=>[x.ci+':'+x.ii,x.p]));
+  const cats=imp.menu.categories.map((c,ci)=>{const drink=DRINK.test(c.name);return {c:c.name,drink,items:c.items.map((it,ii)=>use.has(ci+':'+ii)?{n:it.name,d:it.description,p:use.get(ci+':'+ii),min:drink?4:10,photo:it.imageUrl||null,kcal:it.calories}:null).filter(Boolean)};});
+  const id=VENUES.add($('cName').value||imp.menu.venueName,cats);
+  if(!id)return $('cSum').textContent='This device has no room left. Remove an old restaurant first.';
+  try{sessionStorage.setItem('hub-tab','g');}catch{} location.href='hub.html';
+}
+$('addRest').onclick=openImp;
+</script>
+</body>
+</html>

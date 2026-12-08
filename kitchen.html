@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8"><meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FrayOrder"><meta name="apple-mobile-web-app-status-bar-style" content="default"><script src="pwa.js" defer></script>
+<meta name="theme-color" content="#fbf6ee">
+<title>Kitchen · FrayOrder</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="staff.css">
+<style>
+.wrap{padding:0 32px 40px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:start}
+.col .sec{margin-bottom:14px}
+.col .sec i{width:10px;height:10px;border-radius:50%}
+.tk{margin-bottom:16px;padding:20px 20px 18px;position:relative;overflow:hidden}
+.tk.new{box-shadow:0 0 0 2.5px var(--yellow),var(--shadow)}
+.tk.new.fresh{animation:arrive 1.2s var(--ease) 2}
+@keyframes arrive{50%{box-shadow:0 0 0 7px rgba(255,199,44,.35),var(--shadow)}}
+.tk.late{box-shadow:0 0 0 2.5px rgba(215,0,21,.5),var(--shadow)}
+.tk.pending{background:rgba(255,255,255,.5);box-shadow:none;border:1.5px dashed rgba(17,17,19,.12)}
+.tk.pending .dl img{filter:saturate(.6);opacity:.85}
+.tk .tm{font:700 26px var(--display);letter-spacing:-.02em;color:var(--ink2)}
+.tk .tm.a{color:var(--amber)}.tk .tm.r{color:var(--red)}
+.tk .tk-head b{font-size:32px}
+.prog{height:6px;border-radius:3px;background:#f1ece4;overflow:hidden;margin:14px 0 2px}
+.prog i{display:block;height:100%;border-radius:3px;background:var(--ink);transition:width 1s linear}
+.prog.a i{background:var(--amber)}.prog.r i{background:var(--red)}
+.dl{cursor:pointer;border-radius:16px;margin:0 -8px;padding:7px 8px}
+.dl .n{font-size:18px}
+.tk .dl img{width:clamp(52px,5vw,76px);height:clamp(52px,5vw,76px);border-radius:18px}
+.dl .n{overflow-wrap:anywhere}
+.tk.pending .dl img{width:52px;height:52px}
+.dl.open{background:#f6f2ea}
+.dl.gone{cursor:default}.dl.gone .n,.dl.gone .q{color:var(--faint);text-decoration:line-through}.dl.gone img{filter:grayscale(1);opacity:.5}
+.oos-tag{display:block;font:700 12px var(--font);color:var(--red);text-decoration:none;margin-top:2px}
+.ln-act{display:flex;gap:8px;padding:4px 0 8px 88px}
+.ln-act button{min-height:44px;padding:0 16px;border-radius:22px;font-weight:700;font-size:14px}
+.ln-act .oos{background:var(--redsoft);color:var(--red)}.ln-act .cancel{color:var(--muted)}
+.why{display:grid;gap:8px;margin-top:12px}
+.why button{min-height:52px;border-radius:18px;background:#f4f1ec;font-weight:700;font-size:16px;text-align:left;padding:0 16px}
+.why button.back{background:none;text-align:center;color:var(--muted)}
+.cant{display:block;width:100%;min-height:44px;margin-top:8px;border-radius:22px;color:var(--muted);font-weight:700;font-size:14px}
+.wait{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--muted);font-weight:600;font-size:14px}
+.wait svg{width:18px;height:18px}
+.gn{font:700 16px var(--display);color:#7a5600;margin-top:4px}
+.stats{display:flex;gap:10px}
+@media (max-width:1180px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.wrap{padding:0 16px 30px}.board{grid-template-columns:1fr}.sh-top .ttl{flex:1 0 100%}.stats .chip:nth-child(2){display:none}}
+.ask{display:block;width:fit-content;max-width:100%;margin-top:4px;padding:3px 9px;border-radius:9px;background:rgba(255,140,0,.16);color:#8a3a00;font:700 15px/1.3 var(--font);text-decoration:none;overflow-wrap:anywhere}
+.chg{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:9px;background:rgba(255,199,44,.35);color:#7a5600;font:700 12px var(--font);vertical-align:2px;text-decoration:none}
+.pay.chgd{background:rgba(255,199,44,.3);color:#7a5600}
+</style>
+<link rel="stylesheet" href="glass.css">
+</head>
+<body>
+<div class="wrap">
+<header class="sh-top"><div class="ttl"><div class="mark">Fray<span>Order</span></div><h1>Kitchen</h1></div>
+  <div class="stats"><span class="chip"><small>Cooking</small><b class="num" id="sOpen">0</b></span><span class="chip"><small>Avg make</small><b class="num" id="sAvg">–</b></span><span class="chip num" id="clock"></span></div></header>
+<main class="board">
+  <section class="col"><div class="sec"><i style="background:var(--faint)"></i><h2>Pending</h2><span class="cnt z" id="nPd">0</span></div><div id="cPd"></div></section>
+  <section class="col"><div class="sec"><i style="background:var(--yellow)"></i><h2>New</h2><span class="cnt" id="nNew">0</span></div><div id="cNew"></div></section>
+  <section class="col"><div class="sec"><i style="background:var(--ink)"></i><h2>Making</h2><span class="cnt" id="nMk">0</span></div><div id="cMk"></div></section>
+  <section class="col"><div class="sec"><i style="background:var(--green)"></i><h2>Ready</h2><span class="cnt" id="nRd">0</span></div><div id="cRd"></div></section>
+</main>
+<p class="demo">Concept · pretend café · <a href="hub.html">Presenter</a></p>
+</div>
+<script src="shared.js"></script><script src="presenter.js" defer></script><script src="lang.js" defer></script>
+<script>
+const $=id=>document.getElementById(id);
+const IC={
+ play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
+ bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10a6 6 0 1 1 12 0c0 5 2 6.5 2 6.5H4S6 15 6 10z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ waiter:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>',
+ calm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.5 3.5 1.5 3.5-1.5 3.5-1.5"/></svg>'
+};
+let openLine=null, cancelling=null; const seen=new Set();
+function level(o,el){
+  if(o.status==='pending')return '';
+  if(o.status==='new')return el<120000?'':el<240000?'a':'r';
+  if(o.status==='making'){const f=el/(KW.prepMin(o)*60000);return f<1?'':f<1.25?'a':'r';}
+  return el<300000?'':'a';
+}
+function ticket(o){
+  const now=Date.now(), since=o.status==='pending'?o.t:o.status==='new'?(o.acceptedAt||o.t):o.status==='making'?o.startedAt:o.readyAt, el=now-since, lv=level(o,el);
+  const canOos=['new','making'].includes(o.status);
+  const lines=o.lines.map((l,i)=>{
+    const key=o.id+':'+i, isOpen=openLine===key&&canOos&&!l.gone, it=ALL[l.id];
+    return `<div class="dl ${l.gone?'gone':''} ${isOpen?'open':''}" ${canOos&&!l.gone?`data-a="line" data-k="${key}"`:''}><img src="${pic(it)}" alt=""><span class="q">${l.qty}×</span><span class="n">${it.n}${!l.gone&&l.added?'<span class="chg">Added</span>':!l.gone&&l.was!=null?`<span class="chg">was ${l.was}×</span>`:''}${l.note?`<small>${l.note}</small>`:''}${l.ask&&!l.gone?`<span class="ask">${esc(l.ask)}</span>`:''}${l.gone?'<span class="oos-tag">Out of stock · waiter is changing it</span>':''}</span></div>
+      ${isOpen?`<div class="ln-act"><button class="oos" data-a="oos" data-id="${o.id}" data-i="${i}">Mark out of stock</button><button class="cancel" data-a="close">Cancel</button></div>`:''}`;}).join('');
+  if(o.status==='pending') return `<article class="card tk pending"><div class="tk-head"><b>${KW.label(o)}</b><span class="tm num">${elapsed(el)}</span></div><div class="dishes">${lines}</div><p class="wait">${IC.waiter}Waiter is checking with ${o.name||'the guest'} · don't start yet</p></article>`;
+  const meta=[];
+  if(o.status==='new') meta.push(`<span class="pay ok">${IC.check}Accepted by ${o.waiter}</span>`,`<span class="pay ${o.paid?'ok':''}">${KW.payText(o)}</span>`);
+  if(o.status==='making') meta.push(`<span class="pay">Target ${KW.prepMin(o)} min</span>`,`<span class="pay">${IC.waiter}${o.waiter}</span>`);
+  if(o.status==='ready') meta.push(`<span class="pay ok">${o.table==='C'?'On collection screen':o.waiter+' is collecting'}</span>`);
+  if(o.edited&&['new','making'].includes(o.status)&&o.lines.some(l=>l.added||l.was!=null)) meta.push(`<span class="pay chgd">Changed by ${o.edited.by}</span>`);
+  const prog=o.status==='making'?`<div class="prog ${lv}"><i style="width:${Math.min(100,el/(KW.prepMin(o)*60000)*100)}%"></i></div>`:'';
+  const btn=o.status==='new'?`<button class="btn k" data-a="start" data-id="${o.id}">${IC.play}Start</button>`
+    :o.status==='making'?`<button class="btn y" data-a="ready" data-id="${o.id}">${IC.bell}Ready</button>`
+    :`<button class="btn ok" data-a="served" data-id="${o.id}">${IC.check}${o.table==='C'?'Collected':'Served'}</button>`;
+  const fresh=o.status==='new'&&!seen.has(o.id)?' fresh':''; if(o.status==='new')seen.add(o.id);
+  return `<article class="card tk ${o.status}${lv==='r'?' late':''}${fresh}"><div class="tk-head"><b>${KW.label(o)}</b><span class="tm num ${lv}">${elapsed(el)}</span></div>${o.name?`<p class="gn">${o.name}</p>`:''}
+    <div class="meta">${meta.join('')}</div>${prog}<div class="dishes">${lines}</div>${canOos&&o.status==='new'?'<p class="hint">Tap a dish if it has run out.</p>':''}${canOos&&cancelling===o.id
+      ?`<p class="hint">Why can't the kitchen make it? The waiter tells the guest. Nothing more is charged.</p><div class="why">${KW.CANT.map(r=>`<button data-a="cant" data-id="${o.id}" data-r="${r}">${r}</button>`).join('')}<button class="back" data-a="nocancel">Back</button></div>`
+      :`<div class="acts">${btn}</div>${canOos?`<button class="cant" data-a="askcancel" data-id="${o.id}">Can't make this order</button>`:''}`}</article>`;
+}
+function render(){
+  const s=KW.state(), act=s.orders.filter(o=>['pending','new','making','ready'].includes(o.status));
+  const by=k=>act.filter(o=>o.status===k).sort((a,b)=>a.t-b.t);
+  const empty={cPd:'Nothing waiting',cNew:'No new orders',cMk:'Nothing cooking',cRd:'All served'};
+  const fill=(id,list,nid)=>{$(id).innerHTML=list.length?list.map(ticket).join(''):`<div class="empty">${IC.calm}${empty[id]}</div>`;$(nid).textContent=list.length;$(nid).classList.toggle('z',!list.length);};
+  fill('cPd',by('pending'),'nPd'); fill('cNew',by('new'),'nNew'); fill('cMk',by('making'),'nMk'); fill('cRd',by('ready'),'nRd');
+  $('sOpen').textContent=act.filter(o=>['new','making'].includes(o.status)).length;
+  const done=s.orders.filter(o=>o.readyAt&&o.startedAt);
+  $('sAvg').textContent=done.length?Math.round(done.reduce((a,o)=>a+(o.readyAt-o.startedAt),0)/done.length/60000)+' min':'–';
+  $('clock').textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]'); if(!b)return; const a=b.dataset.a;
+  if(a==='line'){openLine=openLine===b.dataset.k?null:b.dataset.k;return render();}
+  if(a==='close'){openLine=null;return render();}
+  if(a==='askcancel'){cancelling=b.dataset.id;openLine=null;return render();}
+  if(a==='nocancel'){cancelling=null;return render();}
+  if(a==='cant'){KW.kitchenCancel(b.dataset.id,b.dataset.r);cancelling=null;return render();}
+  const id=b.dataset.id, now=Date.now();
+  KW.update(id,o=>{
+    if(a==='start'){if(o.status!=='new')return;o.status='making';o.startedAt=now;}
+    else if(a==='ready'){if(o.status!=='making')return;o.status='ready';o.readyAt=now;}
+    else if(a==='served'){if(o.status!=='ready')return;o.status='served';o.servedAt=now;}
+    else if(a==='oos'){if(!['new','making'].includes(o.status))return;const l=o.lines[+b.dataset.i];if(!l.gone){if(o.paid&&o.paidTotal==null)o.paidTotal=o.total;l.gone=true;o.total=KW.total(o.lines);}}
+  });
+  if(a==='oos'){const o=KW.state().orders.find(x=>x.id===id);const l=o.lines[+b.dataset.i];KW.mutate(s=>{s.soldOut[l.id]=true;});openLine=null;}
+  render();
+});
+KW.onChange(render); setInterval(render,1000); render();
+</script>
+</body>
+</html>

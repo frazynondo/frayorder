@@ -1,0 +1,48 @@
+/* Glass layer for the staff screens (waiter, kitchen, manager): soft colour behind, frosted cards on top.
+   Loaded last so it only changes surfaces; layout and behaviour stay in staff.css and each page. */
+:root{
+  --glass:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,255,255,.5));
+  --edge:inset 0 0 0 1px rgba(255,255,255,.72),inset 0 1.5px 0 rgba(255,255,255,.98);
+  --shadow:var(--edge),0 30px 60px -36px rgba(40,25,5,.45),0 8px 20px -16px rgba(40,25,5,.22);
+  --well:rgba(110,85,50,.07);--blur:blur(28px) saturate(1.7)}
+html,body{background:#f8f2e8}
+body{position:relative;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(52% 44% at 8% 4%,rgba(255,209,120,.5),transparent 70%),
+  radial-gradient(46% 42% at 96% 10%,rgba(255,196,186,.42),transparent 70%),
+  radial-gradient(50% 46% at 82% 96%,rgba(190,228,208,.42),transparent 70%),
+  radial-gradient(48% 44% at 12% 92%,rgba(214,204,244,.34),transparent 70%)}
+
+.card,.chip,.seg{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--shadow)}
+.card{border-radius:30px}
+.chip,.seg{box-shadow:var(--edge),0 10px 22px -16px rgba(40,25,5,.4)}
+
+/* wells: quiet insets inside a glass card */
+.pay,.status,.btn.g,.why button,.tables .t,.lo,.mi,.dl.open{background:var(--well);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.why button.back,.pay:has(.pr){background:none;box-shadow:none}
+.prog,.pr .tr{background:rgba(110,85,50,.1)}
+.pill{background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9)}
+.pay.ok,.pay.cash,.btn.ok,.tables .t.paid,.pill.ready{background:rgba(31,157,85,.12)}
+.pay.mob,.tables .t.open,.pill.new{background:rgba(255,199,44,.24)}
+.pay.card{background:rgba(43,62,168,.09)}
+.tables .t.late,.btn.no,.ln-act .oos{background:rgba(215,0,21,.09)}
+.dl img,.ti img,.mi img,.lo .x img{box-shadow:0 8px 16px -10px rgba(30,18,4,.55)}
+
+/* buttons: one glossy black, one glossy yellow */
+.btn.k,.me,.seg button.on,.cnt:not(.z),.pill.making{background:linear-gradient(180deg,#2c2c31,#111113);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 12px 22px -14px rgba(0,0,0,.7)}
+.btn.y{background:linear-gradient(180deg,#ffdb6b,#ffc72c 55%,#f6b80f);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -2px 4px rgba(170,110,0,.22),0 14px 24px -14px rgba(200,135,0,.8)}
+.cnt:not(.z),.pill.making{box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+
+/* states keep their colour as a clean ring on the glass */
+.card.hot,.tk.new{box-shadow:0 0 0 2px var(--yellow),0 0 0 7px rgba(255,199,44,.16),var(--shadow)}
+.tk.late{box-shadow:0 0 0 2px rgba(215,0,21,.55),0 0 0 7px rgba(215,0,21,.08),var(--shadow)}
+.tk.pending{background:rgba(255,255,255,.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);border:1.5px dashed rgba(17,17,19,.14)}
+.empty{background:rgba(255,255,255,.3);border-color:rgba(17,17,19,.12)}
+.k.hero{background:linear-gradient(160deg,rgba(44,44,49,.94),rgba(17,17,19,.94));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1.5px 0 rgba(255,255,255,.2),0 30px 60px -32px rgba(0,0,0,.7)}
+.sw::after{box-shadow:0 2px 6px rgba(0,0,0,.25),inset 0 -1px 0 rgba(0,0,0,.06)}
+
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.chip,.seg{background:rgba(255,255,255,.94)}}
+@media (prefers-reduced-transparency:reduce){.card,.chip,.seg{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}body::before{display:none}}
+
+/* presenter phone: a frosted strip under the clock and island, so scrolled content never runs into them */
+html.inset body::after{content:"";position:fixed;left:0;right:0;top:0;height:var(--inset);z-index:80;pointer-events:none;background:rgba(251,246,238,.94);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 1px 0 rgba(17,17,19,.05)}
