@@ -9,65 +9,93 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="staff.css">
 <style>
-.wrap{padding:0 32px 40px}
-.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:start}
-.col .sec{margin-bottom:14px}
-.col .sec i{width:10px;height:10px;border-radius:50%}
-.tk{margin-bottom:16px;padding:20px 20px 18px;position:relative;overflow:hidden}
-.tk.new{box-shadow:0 0 0 2.5px var(--yellow),var(--shadow)}
-.tk.new.fresh{animation:arrive 1.2s var(--ease) 2}
-@keyframes arrive{50%{box-shadow:0 0 0 7px rgba(255,199,44,.35),var(--shadow)}}
-.tk.late{box-shadow:0 0 0 2.5px rgba(215,0,21,.5),var(--shadow)}
-.tk.pending{background:rgba(255,255,255,.5);box-shadow:none;border:1.5px dashed rgba(17,17,19,.12)}
-.tk.pending .dl img{filter:saturate(.6);opacity:.85}
-.tk .tm{font:700 26px var(--display);letter-spacing:-.02em;color:var(--ink2)}
-.tk .tm.a{color:var(--amber)}.tk .tm.r{color:var(--red)}
-.tk .tk-head b{font-size:32px}
-.prog{height:6px;border-radius:3px;background:#f1ece4;overflow:hidden;margin:14px 0 2px}
-.prog i{display:block;height:100%;border-radius:3px;background:var(--ink);transition:width 1s linear}
-.prog.a i{background:var(--amber)}.prog.r i{background:var(--red)}
-.dl{cursor:pointer;border-radius:16px;margin:0 -8px;padding:7px 8px}
-.dl .n{font-size:18px}
-.tk .dl img{width:clamp(52px,5vw,76px);height:clamp(52px,5vw,76px);border-radius:18px}
-.dl .n{overflow-wrap:anywhere}
-.tk.pending .dl img{width:52px;height:52px}
-.dl.open{background:#f6f2ea}
+.wrap{max-width:1680px;margin:0 auto;padding:0 32px 48px}
+.sh-top{padding-bottom:30px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.sh-top .chip{height:40px;color:#3a3a3e}
+.sh-top .chip small{color:var(--muted)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.col{min-width:0}
+.col .sec{margin:0 4px 16px}
+.sec h2{font:600 18px var(--display);letter-spacing:-.02em;color:#1c1a17}
+.board .cnt{height:26px;box-shadow:none;font:600 12px var(--display)}
+.board .cnt.up{background:rgba(255,199,44,.2);color:#76520c}
+.board .cnt.making{background:rgba(28,26,23,.09);color:#514b44}
+.board .cnt.ready{background:rgba(31,157,85,.12);color:#297449}
+.card.tk,.card.tk.new,.card.tk.late{margin-bottom:18px;padding:22px;border:0;border-radius:24px;background:var(--glass);box-shadow:var(--shadow);position:relative;overflow:hidden;color:#1c1a17}
+.card.tk.new.fresh{animation:arrive 1.6s var(--ease) 1}
+@keyframes arrive{50%{box-shadow:0 0 0 10px rgba(255,199,44,.2),var(--shadow)}}
+.card.tk.pending{background:var(--glass-quiet);box-shadow:var(--shadow);border:0}
+.tk.pending .dl img{filter:saturate(.65);opacity:.75}
+.tk-head{align-items:flex-start;gap:12px}
+.tk .tk-head b{font:700 26px/1.1 var(--display);letter-spacing:-.03em;color:#1c1a17}
+.tk .tm{flex:0 0 auto;display:inline-flex;align-items:center;min-height:30px;padding:0 11px;border-radius:15px;background:rgba(255,255,255,.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);color:#625c54;font:600 12px var(--font);letter-spacing:0;white-space:nowrap}
+.tk .tm.a{background:rgba(255,241,220,.72);color:#925300}
+.tk .tm.r{background:rgba(246,223,189,.82);color:#825000}
+.tk.ready .tm{background:rgba(231,245,236,.68);color:#297449}
+.gn{margin-top:5px;color:#8a6a1f;font:600 14px var(--font)}
+.tk .meta{gap:6px;margin-top:14px}
+.tk .pay{height:30px;padding:0 11px;border-radius:15px;background:var(--well);font:600 12px var(--font)}
+.tk .pay svg{width:15px;height:15px}
+.tk .pay.chgd{background:rgba(255,199,44,.2);color:#76520c}
+.tk .prog{height:5px;border-radius:3px;background:rgba(110,85,50,.1);overflow:hidden;margin:16px 0 1px}
+.tk .prog i{display:block;height:100%;border-radius:3px;background:#4e4942;transition:width 1s linear}
+.tk .prog.a i{background:#c78327}.tk .prog.r i{background:#a96000}
+.dishes{margin:14px 0 2px}
+.dl{cursor:default;border-radius:16px;margin:0 -6px;padding:7px 6px;gap:13px}
+.dl[data-a="line"]{cursor:pointer}
+.dish-pic{position:relative;flex:0 0 auto}
+.tk .dl img,.tk.pending .dl img{width:60px;height:60px;border-radius:17px;object-fit:cover}
+.dl .q{position:absolute;top:-5px;right:-5px;display:grid;place-items:center;min-width:25px;height:25px;padding:0 6px;border:2px solid #fff;border-radius:13px;background:#1c1a17;color:#fff;font:700 11px var(--display);font-variant-numeric:tabular-nums}
+.dl .n{font:600 17px/1.3 var(--font);overflow-wrap:anywhere;color:#302c27}
+.dl .n small{font-size:13px;color:var(--muted)}
+.dl.open{background:var(--well)}
 .dl.gone{cursor:default}.dl.gone .n,.dl.gone .q{color:var(--faint);text-decoration:line-through}.dl.gone img{filter:grayscale(1);opacity:.5}
-.oos-tag{display:block;font:700 12px var(--font);color:var(--red);text-decoration:none;margin-top:2px}
-.ln-act{display:flex;gap:8px;padding:4px 0 8px 88px}
-.ln-act button{min-height:44px;padding:0 16px;border-radius:22px;font-weight:700;font-size:14px}
-.ln-act .oos{background:var(--redsoft);color:var(--red)}.ln-act .cancel{color:var(--muted)}
+.oos-tag{display:block;margin-top:4px;color:#855500;font:600 12px var(--font);text-decoration:none}
+.ln-act{display:flex;gap:8px;padding:4px 0 8px 79px}
+.ln-act button{min-height:44px;padding:0 16px;border-radius:22px;font-weight:600;font-size:14px}
+.tk .ln-act .oos{background:rgba(255,241,220,.72);color:#855500;box-shadow:none}.ln-act .cancel{color:var(--muted)}
 .why{display:grid;gap:8px;margin-top:12px}
-.why button{min-height:52px;border-radius:18px;background:#f4f1ec;font-weight:700;font-size:16px;text-align:left;padding:0 16px}
+.why button{min-height:52px;border-radius:18px;background:var(--well);font-weight:600;font-size:15px;text-align:left;padding:0 16px}
 .why button.back{background:none;text-align:center;color:var(--muted)}
-.cant{display:block;width:100%;min-height:44px;margin-top:8px;border-radius:22px;color:var(--muted);font-weight:700;font-size:14px}
-.wait{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--muted);font-weight:600;font-size:14px}
-.wait svg{width:18px;height:18px}
-.gn{font:700 16px var(--display);color:#7a5600;margin-top:4px}
-.stats{display:flex;gap:10px}
-@media (max-width:1180px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:700px){.wrap{padding:0 16px 30px}.board{grid-template-columns:1fr}.sh-top .ttl{flex:1 0 100%}.stats .chip:nth-child(2){display:none}}
-.ask{display:block;width:fit-content;max-width:100%;margin-top:4px;padding:3px 9px;border-radius:9px;background:rgba(255,140,0,.16);color:#8a3a00;font:700 15px/1.3 var(--font);text-decoration:none;overflow-wrap:anywhere}
-.chg{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:9px;background:rgba(255,199,44,.35);color:#7a5600;font:700 12px var(--font);vertical-align:2px;text-decoration:none}
-.pay.chgd{background:rgba(255,199,44,.3);color:#7a5600}
+.tk .acts{margin-top:18px}
+.tk .btn{height:56px;min-height:56px;border-radius:28px;transition:none}
+.tk .btn:active{transform:none}
+.tk .btn.k,.tk .btn.y{color:#1c1a17}
+.tk .btn.k{color:#fff}
+.tk .btn.ok{background:rgba(31,157,85,.12);color:#297449}
+.cant{display:block;width:100%;min-height:44px;margin-top:6px;border-radius:22px;color:var(--muted);font-weight:500;font-size:13px}
+.wait{display:flex;align-items:flex-start;gap:8px;margin-top:16px;color:var(--muted);font-weight:500;font-size:13px}
+.wait svg{flex:0 0 auto;width:17px;height:17px;margin-top:1px}
+.board .empty{display:block;padding:2px 4px 20px;border:0;background:none;color:var(--muted);font:500 13px/1.5 var(--font);box-shadow:none}
+.ask{display:block;width:fit-content;max-width:100%;margin-top:6px;padding:4px 9px;border-radius:9px;background:rgba(255,199,44,.17);color:#76520c;font:600 13px/1.35 var(--font);text-decoration:none;overflow-wrap:anywhere}
+.chg{display:inline-block;margin-left:7px;padding:2px 7px;border-radius:8px;background:rgba(255,199,44,.22);color:#76520c;font:600 11px var(--font);vertical-align:2px;text-decoration:none}
+@media (min-width:700px) and (max-width:1179px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.col.next{grid-row:1/3}.col.cooking,.col.ready{grid-column:2}}
+@media (max-width:699px){.wrap{padding:0 16px 30px}.board{grid-template-columns:1fr;gap:26px}.sh-top{align-items:flex-start;gap:14px;padding-bottom:24px}.sh-top .ttl{flex:1 0 100%}.sh-top h1{font-size:34px}.sh-top h1 small{display:block;margin:7px 0 0;font-size:14px}.stats{flex-wrap:nowrap}.stats .chip:nth-child(2){display:none}.sh-top>.chip.lang{margin-left:auto}.card.tk,.card.tk.new,.card.tk.late{padding:20px}.col .sec{margin-bottom:12px}}
 </style>
 <link rel="stylesheet" href="glass.css">
 </head>
 <body>
+<div class="amb" id="amb" aria-hidden="true"><i></i><i></i></div>
 <div class="wrap">
-<header class="sh-top"><div class="ttl"><div class="mark">Fray<span>Order</span></div><h1>Kitchen</h1></div>
+<header class="sh-top"><div class="ttl"><div class="mark">Fray<span>Order</span></div><h1>Kitchen<small id="vname"></small></h1></div>
   <div class="stats"><span class="chip"><small>Cooking</small><b class="num" id="sOpen">0</b></span><span class="chip"><small>Avg make</small><b class="num" id="sAvg">–</b></span><span class="chip num" id="clock"></span></div></header>
 <main class="board">
-  <section class="col"><div class="sec"><i style="background:var(--faint)"></i><h2>Pending</h2><span class="cnt z" id="nPd">0</span></div><div id="cPd"></div></section>
-  <section class="col"><div class="sec"><i style="background:var(--yellow)"></i><h2>New</h2><span class="cnt" id="nNew">0</span></div><div id="cNew"></div></section>
-  <section class="col"><div class="sec"><i style="background:var(--ink)"></i><h2>Making</h2><span class="cnt" id="nMk">0</span></div><div id="cMk"></div></section>
-  <section class="col"><div class="sec"><i style="background:var(--green)"></i><h2>Ready</h2><span class="cnt" id="nRd">0</span></div><div id="cRd"></div></section>
+  <section class="col next"><div class="sec"><h2>Up next</h2><span class="cnt up" id="nNew">0</span></div><div id="cNew"></div></section>
+  <section class="col cooking"><div class="sec"><h2>Cooking</h2><span class="cnt making" id="nMk">0</span></div><div id="cMk"></div></section>
+  <section class="col ready"><div class="sec"><h2>Ready</h2><span class="cnt ready" id="nRd">0</span></div><div id="cRd"></div></section>
 </main>
-<p class="demo">Concept · pretend café · <a href="hub.html">Presenter</a></p>
 </div>
 <script src="shared.js"></script><script src="presenter.js" defer></script><script src="lang.js" defer></script>
 <script>
 const $=id=>document.getElementById(id);
+let ambN=0,ambSrc='';
+function ambient(src){
+  if(src===ambSrc)return;
+  const L=$('amb').children,next=L[ambN^=1],prev=L[ambN^1];
+  if(src)next.style.backgroundImage=`url("${src}")`;
+  next.classList.toggle('on',!!src);prev.classList.remove('on');ambSrc=src;
+}
 const IC={
  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10a6 6 0 1 1 12 0c0 5 2 6.5 2 6.5H4S6 15 6 10z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
@@ -77,49 +105,64 @@ const IC={
 };
 let openLine=null, cancelling=null; const seen=new Set();
 function level(o,el){
-  if(o.status==='pending')return '';
-  if(o.status==='new')return el<120000?'':el<240000?'a':'r';
-  if(o.status==='making'){const f=el/(KW.prepMin(o)*60000);return f<1?'':f<1.25?'a':'r';}
-  return el<300000?'':'a';
+  if(o.status!=='making')return '';
+  const f=el/(KW.prepMin(o)*60000);return f<1?'':f<1.25?'a':'r';
+}
+function minText(m){return m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min';}
+function timeText(o,el){
+  if(o.status==='pending'||o.status==='new')return el<60000?'Just now':minText(Math.floor(el/60000));
+  if(o.status==='ready')return 'Ready '+minText(Math.floor(el/60000));
+  const left=KW.prepMin(o)*60000-el;
+  return left>0?minText(Math.max(1,Math.ceil(left/60000)))+' left':minText(Math.floor(-left/60000))+' over';
 }
 function ticket(o){
-  const now=Date.now(), since=o.status==='pending'?o.t:o.status==='new'?(o.acceptedAt||o.t):o.status==='making'?o.startedAt:o.readyAt, el=now-since, lv=level(o,el);
-  const canOos=['new','making'].includes(o.status);
+  const now=Date.now(), since=['pending','new'].includes(o.status)?o.t:o.status==='making'?o.startedAt:o.readyAt, el=Math.max(0,now-since), lv=level(o,el), tm=timeText(o,el);
+  const canOos=['new','making'].includes(o.status), canCancel=['pending','new','making'].includes(o.status);
   const lines=o.lines.map((l,i)=>{
     const key=o.id+':'+i, isOpen=openLine===key&&canOos&&!l.gone, it=ALL[l.id];
-    return `<div class="dl ${l.gone?'gone':''} ${isOpen?'open':''}" ${canOos&&!l.gone?`data-a="line" data-k="${key}"`:''}><img src="${pic(it)}" alt=""><span class="q">${l.qty}×</span><span class="n">${it.n}${!l.gone&&l.added?'<span class="chg">Added</span>':!l.gone&&l.was!=null?`<span class="chg">was ${l.was}×</span>`:''}${l.note?`<small>${l.note}</small>`:''}${l.ask&&!l.gone?`<span class="ask">${esc(l.ask)}</span>`:''}${l.gone?'<span class="oos-tag">Out of stock · waiter is changing it</span>':''}</span></div>
+    return `<div class="dl ${l.gone?'gone':''} ${isOpen?'open':''}" ${canOos&&!l.gone?`data-a="line" data-k="${key}"`:''}><span class="dish-pic"><img src="${pic(it)}" alt="">${l.qty>1?`<span class="q">${l.qty}×</span>`:''}</span><span class="n">${it.n}${!l.gone&&l.added?'<span class="chg">Added</span>':!l.gone&&l.was!=null?`<span class="chg">was ${l.was}×</span>`:''}${l.note?`<small>${l.note}</small>`:''}${l.ask&&!l.gone?`<span class="ask">${esc(l.ask)}</span>`:''}${l.gone?'<span class="oos-tag">Out of stock · waiter is changing it</span>':''}</span></div>
       ${isOpen?`<div class="ln-act"><button class="oos" data-a="oos" data-id="${o.id}" data-i="${i}">Mark out of stock</button><button class="cancel" data-a="close">Cancel</button></div>`:''}`;}).join('');
-  if(o.status==='pending') return `<article class="card tk pending"><div class="tk-head"><b>${KW.label(o)}</b><span class="tm num">${elapsed(el)}</span></div><div class="dishes">${lines}</div><p class="wait">${IC.waiter}Waiter is checking with ${o.name||'the guest'} · don't start yet</p></article>`;
+  const reasonFlow=`<p class="hint">Why can't the kitchen make it? The waiter tells the guest. Nothing more is charged.</p><div class="why">${KW.CANT.map(r=>`<button data-a="cant" data-id="${o.id}" data-r="${r}">${r}</button>`).join('')}<button class="back" data-a="nocancel">Back</button></div>`;
+  if(o.status==='pending'){
+    const acts=cancelling===o.id?reasonFlow:`<div class="acts"><button class="btn k" data-a="kaccept" data-id="${o.id}">${IC.check}Accept</button></div><button class="cant" data-a="askcancel" data-id="${o.id}">Can't make this order</button>`;
+    return `<article class="card tk pending"><div class="tk-head"><b>${KW.label(o)}</b><span class="tm num">${tm}</span></div>${o.name?`<p class="gn">${o.name}</p>`:''}<div class="dishes">${lines}</div><p class="wait">${IC.waiter}Waiter is checking with ${o.name||'the guest'} · don't start yet</p>${acts}</article>`;
+  }
   const meta=[];
-  if(o.status==='new') meta.push(`<span class="pay ok">${IC.check}Accepted by ${o.waiter}</span>`,`<span class="pay ${o.paid?'ok':''}">${KW.payText(o)}</span>`);
-  if(o.status==='making') meta.push(`<span class="pay">Target ${KW.prepMin(o)} min</span>`,`<span class="pay">${IC.waiter}${o.waiter}</span>`);
-  if(o.status==='ready') meta.push(`<span class="pay ok">${o.table==='C'?'On collection screen':o.waiter+' is collecting'}</span>`);
+  if(o.status==='new') meta.push(`<span class="pay ok">${IC.check}Accepted by ${o.acceptedBy==='kitchen'&&!o.waiter?'the kitchen':o.waiter}</span>`,`<span class="pay ${o.paid?'ok':''}">${KW.payText(o)}</span>`);
+  if(o.status==='making'){
+    meta.push(`<span class="pay">Target ${minText(KW.prepMin(o))}</span>`);
+    if(o.waiter)meta.push(`<span class="pay">${IC.waiter}${o.waiter}</span>`);
+  }
+  if(o.status==='ready') meta.push(`<span class="pay ok">${o.table==='C'?'On collection screen':o.waiter?o.waiter+' is collecting':'Waiter is collecting'}</span>`);
   if(o.edited&&['new','making'].includes(o.status)&&o.lines.some(l=>l.added||l.was!=null)) meta.push(`<span class="pay chgd">Changed by ${o.edited.by}</span>`);
   const prog=o.status==='making'?`<div class="prog ${lv}"><i style="width:${Math.min(100,el/(KW.prepMin(o)*60000)*100)}%"></i></div>`:'';
   const btn=o.status==='new'?`<button class="btn k" data-a="start" data-id="${o.id}">${IC.play}Start</button>`
     :o.status==='making'?`<button class="btn y" data-a="ready" data-id="${o.id}">${IC.bell}Ready</button>`
     :`<button class="btn ok" data-a="served" data-id="${o.id}">${IC.check}${o.table==='C'?'Collected':'Served'}</button>`;
   const fresh=o.status==='new'&&!seen.has(o.id)?' fresh':''; if(o.status==='new')seen.add(o.id);
-  return `<article class="card tk ${o.status}${lv==='r'?' late':''}${fresh}"><div class="tk-head"><b>${KW.label(o)}</b><span class="tm num ${lv}">${elapsed(el)}</span></div>${o.name?`<p class="gn">${o.name}</p>`:''}
-    <div class="meta">${meta.join('')}</div>${prog}<div class="dishes">${lines}</div>${canOos&&o.status==='new'?'<p class="hint">Tap a dish if it has run out.</p>':''}${canOos&&cancelling===o.id
-      ?`<p class="hint">Why can't the kitchen make it? The waiter tells the guest. Nothing more is charged.</p><div class="why">${KW.CANT.map(r=>`<button data-a="cant" data-id="${o.id}" data-r="${r}">${r}</button>`).join('')}<button class="back" data-a="nocancel">Back</button></div>`
-      :`<div class="acts">${btn}</div>${canOos?`<button class="cant" data-a="askcancel" data-id="${o.id}">Can't make this order</button>`:''}`}</article>`;
+  return `<article class="card tk ${o.status}${lv==='r'?' late':''}${fresh}"><div class="tk-head"><b>${KW.label(o)}</b><span class="tm num ${lv}">${tm}</span></div>${o.name?`<p class="gn">${o.name}</p>`:''}
+    <div class="meta">${meta.join('')}</div>${prog}<div class="dishes">${lines}</div>${canOos&&o.status==='new'?'<p class="hint">Tap a dish if it has run out.</p>':''}${canCancel&&cancelling===o.id
+      ?reasonFlow
+      :`<div class="acts">${btn}</div>${canCancel?`<button class="cant" data-a="askcancel" data-id="${o.id}">Can't make this order</button>`:''}`}</article>`;
 }
 function render(){
   const s=KW.state(), act=s.orders.filter(o=>['pending','new','making','ready'].includes(o.status));
+  const newest=[...act].sort((a,b)=>b.t-a.t)[0];
+  ambient(newest&&newest.lines.length?pic(ALL[newest.lines[0].id]):'');
   const by=k=>act.filter(o=>o.status===k).sort((a,b)=>a.t-b.t);
-  const empty={cPd:'Nothing waiting',cNew:'No new orders',cMk:'Nothing cooking',cRd:'All served'};
-  const fill=(id,list,nid)=>{$(id).innerHTML=list.length?list.map(ticket).join(''):`<div class="empty">${IC.calm}${empty[id]}</div>`;$(nid).textContent=list.length;$(nid).classList.toggle('z',!list.length);};
-  fill('cPd',by('pending'),'nPd'); fill('cNew',by('new'),'nNew'); fill('cMk',by('making'),'nMk'); fill('cRd',by('ready'),'nRd');
+  const empty={cNew:'Nothing yet. New orders appear here.',cMk:'Nothing cooking.',cRd:'All served.'};
+  const fill=(id,list,nid)=>{$(id).innerHTML=list.length?list.map(ticket).join(''):`<p class="empty">${empty[id]}</p>`;$(nid).textContent=list.length;$(nid).classList.toggle('z',!list.length);};
+  fill('cNew',[...by('new'),...by('pending')],'nNew'); fill('cMk',by('making'),'nMk'); fill('cRd',by('ready'),'nRd');
   $('sOpen').textContent=act.filter(o=>['new','making'].includes(o.status)).length;
   const done=s.orders.filter(o=>o.readyAt&&o.startedAt);
-  $('sAvg').textContent=done.length?Math.round(done.reduce((a,o)=>a+(o.readyAt-o.startedAt),0)/done.length/60000)+' min':'–';
+  $('sAvg').textContent=done.length?minText(Math.round(done.reduce((a,o)=>a+(o.readyAt-o.startedAt),0)/done.length/60000)):'–';
   $('clock').textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]'); if(!b)return; const a=b.dataset.a;
   if(a==='line'){openLine=openLine===b.dataset.k?null:b.dataset.k;return render();}
   if(a==='close'){openLine=null;return render();}
+  if(a==='kaccept'){KW.kitchenAccept(b.dataset.id);cancelling=null;openLine=null;return render();}
   if(a==='askcancel'){cancelling=b.dataset.id;openLine=null;return render();}
   if(a==='nocancel'){cancelling=null;return render();}
   if(a==='cant'){KW.kitchenCancel(b.dataset.id,b.dataset.r);cancelling=null;return render();}
@@ -133,6 +176,7 @@ document.addEventListener('click',e=>{
   if(a==='oos'){const o=KW.state().orders.find(x=>x.id===id);const l=o.lines[+b.dataset.i];KW.mutate(s=>{s.soldOut[l.id]=true;});openLine=null;}
   render();
 });
+$('vname').textContent=VENUE.name;
 KW.onChange(render); setInterval(render,1000); render();
 </script>
 </body>

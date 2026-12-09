@@ -19,6 +19,8 @@
     'Pay when you are ready': 'Lipa ukiwa tayari', 'Something sweet?': 'Kitu kitamu?', 'How was it?': 'Ilikuwaje?', 'Add more': 'Ongeza zaidi',
     'Your waiter is coming': 'Mhudumu wako anakuja', 'They check the order with you before the kitchen starts': 'Atahakiki oda nawe kabla jikoni hawajaanza',
     'The kitchen is starting it': 'Jikoni wanaanza kuipika', 'On its way to you': 'Inakuja kwako', 'Collect at the counter': 'Chukua kaunta',
+    'The kitchen accepted your order': 'Jikoni wamepokea oda yako', 'The kitchen accepted': 'Jikoni wamepokea', 'Your waiter is bringing it': 'Mhudumu wako anaileta',
+    'Pay cash to your waiter': 'Lipa pesa taslimu kwa mhudumu wako', 'Your waiter brings the card machine': 'Mhudumu wako analeta mashine ya kadi',
     'Large': 'Kubwa', 'Regular': 'Kawaida', 'Meal deal': 'Ofa ya mlo',
     // waiter
     'Floor': 'Ukumbini', 'New orders': 'Oda mpya', 'Ready to serve': 'Tayari kupeleka', 'Take payment': 'Pokea malipo', 'In the kitchen': 'Jikoni',
@@ -31,7 +33,9 @@
     "Can't make this order": 'Hatuwezi kupika oda hii', 'Cancelled by the kitchen': 'Imeghairiwa na jikoni', 'Guest told': 'Mgeni ameambiwa', 'Not charged': 'Hajatozwa', 'Cancelled': 'Imeghairiwa',
     'Collected': 'Imechukuliwa', 'Mark out of stock': 'Weka imeisha', 'Cancel': 'Ghairi', 'Out of stock': 'Imeisha',
     'Nothing waiting': 'Hakuna inayosubiri', 'No new orders': 'Hakuna oda mpya', 'Nothing cooking': 'Hakuna kinachopikwa', 'All served': 'Zote zimehudumiwa',
+    'Up next': 'Zinazofuata', 'Nothing yet. New orders appear here.': 'Bado hakuna. Oda mpya zitaonekana hapa.', 'Nothing cooking.': 'Hakuna kinachopikwa.', 'All served.': 'Zote zimehudumiwa.',
     'On collection screen': 'Iko kwenye skrini ya kuchukua', 'Tap a dish if it has run out.': 'Gusa chakula kama kimeisha.',
+    'Accepted by the kitchen': 'Imepokelewa na jikoni', 'Waiter is collecting': 'Mhudumu anakuja kuchukua',
     // manager
     'Today': 'Leo', 'Sales today': 'Mauzo ya leo', 'Orders': 'Oda', 'Ready in': 'Tayari ndani ya', 'average kitchen time': 'wastani wa jikoni',
     'Unpaid': 'Hazijalipwa', 'Tables': 'Meza', 'live': 'sasa hivi', 'Right now': 'Sasa hivi', 'Best sellers': 'Zinazouzwa zaidi',
@@ -96,6 +100,8 @@
     [/Making · /g, 'Inapikwa · '],
     [/\bTable (\d+)/g, 'Meza $1'],
     [/^(\d+) min$/g, 'dak $1'],
+    [/^(\d+) min left$/g, 'dak $1 zimebaki'], [/^(\d+) min over$/g, 'dak $1 zimezidi'], [/^Ready (\d+) min$/g, 'Tayari dak $1'],
+    [/^(\d+) h (\d{2}) left$/g, 'saa $1 $2 zimebaki'], [/^(\d+) h (\d{2}) over$/g, 'saa $1 $2 zimezidi'], [/^Ready (\d+) h (\d{2})$/g, 'Tayari saa $1 $2'], [/^Target (\d+) h (\d{2})$/g, 'Lengo saa $1 $2'], [/^(\d+) h (\d{2})$/g, 'saa $1 $2'],
     [/Concept · /g, 'Mfano · '],
     [/pretend café/g, 'mgahawa wa mfano'],
     [/sample numbers/g, 'namba za mfano'],

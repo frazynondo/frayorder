@@ -476,17 +476,17 @@ function showStatus(){
   const C=2*Math.PI*106; let frac=0, mid='', what='', who='', spin=false;
   if(o.status==='pending'){spin=true;mid=`<span>${IC.waiter}</span><small>Waiting</small>`;what='Your waiter is coming';who='They check the order with you before the kitchen starts';frac=.18;}
   else if(o.status==='declined'){mid=`<b>!</b>`;const back=-KW.balance(o);if(o.by==='kitchen'){what='The kitchen could not make your order';who=(o.reason||'')+' · '+(back>0?'your '+tsh(back)+' is being returned':o.paid?'your money was returned':'you were not charged');}else{what=(o.waiter||'Your waiter')+' could not take it';who=(o.reason||'')+' · you were not charged';}}
-  else if(o.status==='new'){mid=`<span>${IC.check}</span><small>Accepted</small>`;what=o.waiter+' accepted your order';who='The kitchen is starting it';frac=.3;}
+  else if(o.status==='new'){mid=`<span>${IC.check}</span><small>Accepted</small>`;what=o.waiter?o.waiter+' accepted your order':'The kitchen accepted your order';who='The kitchen is starting it';frac=.3;}
   else if(o.status==='making'){const tot=KW.prepMin(o)*60000,el=Date.now()-o.startedAt,left=Math.max(1,Math.ceil((tot-el)/60000));frac=.3+.6*Math.min(1,el/tot);mid=`<b>${left}</b><small>min</small>`;what='Being made';who=o.waiter+' will bring it';}
-  else if(o.status==='ready'){frac=.95;mid=`<span>${IC.bell}</span><small>Ready</small>`;what=o.table==='C'?'Collect at the counter':'On its way to you';who=o.table==='C'?'Number '+KW.label(o):o.waiter+' is bringing it';}
+  else if(o.status==='ready'){frac=.95;mid=`<span>${IC.bell}</span><small>Ready</small>`;what=o.table==='C'?'Collect at the counter':'On its way to you';who=o.table==='C'?'Number '+KW.label(o):(o.waiter||'Your waiter')+' is bringing it';}
   else {frac=1;mid=`<span>${IC.check}</span><small>Served</small>`;what='Enjoy';who='Wave to '+(o.waiter||'your waiter')+' if you need anything';}
   const steps=[['Sent',IC.send],['Waiter',IC.waiter],['Kitchen',IC.pan],['Ready',IC.bell]];
   let pay='';
   if(o.status==='declined') pay='';
   else if(o.paid) pay=`<div class="card"><span class="ic ok">${IC.check}</span><div><b>Paid · ${METHOD[o.method]}</b><span>Receipt on your phone</span></div><span class="amt">${tsh(o.total)}</span></div>`;
   else if(o.status==='pending') pay=`<div class="card"><span class="ic">${PAYIC[o.plan]}</span><div><b>${o.plan==='end'?'Pay later':METHOD[o.plan]}</b><span>Not charged yet</span></div><span class="amt">${tsh(o.total)}</span></div>`;
-  else if(KW.mobile(o.plan)) pay=`<div class="card"><span class="ic">${IC.phone}</span><div><b>Approve ${METHOD[o.plan]}</b><span>${o.waiter} accepted</span></div><span class="amt">${tsh(o.total)}</span></div><button class="btn y" style="width:100%;margin-top:10px" data-pay="${o.plan}">Approve ${tsh(o.total)}</button>`;
-  else if(o.plan==='cash'||o.plan==='card') pay=`<div class="card"><span class="ic">${PAYIC[o.plan]}</span><div><b>${o.plan==='cash'?'Pay cash to '+o.waiter:o.waiter+' brings the card machine'}</b><span>At your table</span></div><span class="amt">${tsh(o.total)}</span></div>`;
+  else if(KW.mobile(o.plan)) pay=`<div class="card"><span class="ic">${IC.phone}</span><div><b>Approve ${METHOD[o.plan]}</b><span>${o.waiter||'The kitchen'} accepted</span></div><span class="amt">${tsh(o.total)}</span></div><button class="btn y" style="width:100%;margin-top:10px" data-pay="${o.plan}">Approve ${tsh(o.total)}</button>`;
+  else if(o.plan==='cash'||o.plan==='card') pay=`<div class="card"><span class="ic">${PAYIC[o.plan]}</span><div><b>${o.plan==='cash'?'Pay cash to '+(o.waiter||'your waiter'):(o.waiter||'Your waiter')+' brings the card machine'}</b><span>At your table</span></div><span class="amt">${tsh(o.total)}</span></div>`;
   else pay=`<div class="card"><span class="ic">${IC.later}</span><div><b>Your bill</b><span>Pay when you are ready</span></div><span class="amt">${tsh(o.total)}</span></div>
     <div class="pays" style="margin-top:10px">${['mpesa','mixx','airtel'].map(k=>`<button data-pay="${k}">${IC.phone}${METHOD[k]}</button>`).join('')}<button data-ask="card">${IC.card}Card</button><button data-ask="cash">${IC.cash}Cash</button></div>`;
   const sweets=VENUE.sample&&MENU[4]?MENU[4].items:[], dessert=VENUE.sample&&o.status==='served'&&!o.lines.some(l=>sweets.some(x=>x.id===l.id))?(sweets.find(x=>!(st().soldOut||{})[x.id])||null):null;

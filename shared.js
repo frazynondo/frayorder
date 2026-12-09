@@ -131,10 +131,17 @@ const KW = {
   CANT: ['Dish not available today', 'Ingredients finished', 'Kitchen is closing'],
   // The kitchen cannot make an accepted order. The order stops, the waiter tells the guest why, nothing more is
   // charged, and anything already paid is owed back (the waiter confirms giving it back once).
+  // While the waiter has not checked an order yet, the kitchen may take it itself (the waiter still serves and takes
+  // payment) or turn it down with one of the same reasons (the waiter tells the guest).
+  kitchenAccept(id) {
+    let ok = false;
+    this.update(id, o => { if (o.status !== 'pending') return; o.status = 'new'; o.acceptedAt = Date.now(); o.acceptedBy = 'kitchen'; ok = true; });
+    return ok;
+  },
   kitchenCancel(id, reason) {
     let ok = false;
     this.update(id, o => {
-      if (!['new', 'making'].includes(o.status) || !this.CANT.includes(reason)) return;
+      if (!['pending', 'new', 'making'].includes(o.status) || !this.CANT.includes(reason)) return;
       if (o.paid && o.paidTotal == null) o.paidTotal = o.total;
       o.status = 'declined'; o.by = 'kitchen'; o.reason = reason; o.cancelledAt = Date.now(); o.lostTotal = o.total; o.total = 0; ok = true;
     });
@@ -180,7 +187,28 @@ function seed() {
   return { seq: 13, orders, soldOut: {}, busy: 0 };
 }
 
-function elapsed(ms) { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function elapsed(ms) { const s = Math.max(0, Math.floor(ms / 1000)), m = Math.floor(s / 60); return m >= 60 ? Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') : m + ':' + String(s % 60).padStart(2, '0'); }
+
+// A demo's clock stops while nobody is looking. When the app is opened again after a break, every order's times move
+// forward by the break, so a pitch never opens on "160 min" timers and the presenter's own changes are kept.
+(() => {
+  const SEEN = KW.key + ':seen', FIELDS = ['t', 'acceptedAt', 'startedAt', 'readyAt', 'servedAt', 'cancelledAt'];
+  const now = Date.now(); let seen = 0; try { seen = +localStorage.getItem(SEEN) || 0; } catch {}
+  const s = KW.read();
+  // First visit with this clock: move the day so its newest order is a minute old.
+  const newest = s && Array.isArray(s.orders) && s.orders.length ? Math.max(...s.orders.map(o => o.t || 0)) : now;
+  const gap = seen ? now - seen : now - newest - 60000;
+  if (gap > 5 * 60000) {
+    if (s && Array.isArray(s.orders)) {
+      s.orders.forEach(o => FIELDS.forEach(f => { if (typeof o[f] === 'number') o[f] += gap; }));
+      if (typeof s.at === 'number') s.at += gap;
+      KW.write(s);
+    }
+  }
+  const mark = () => { try { localStorage.setItem(SEEN, String(Date.now())); } catch {} };
+  mark(); setInterval(() => { if (!document.hidden) mark(); }, 30000);
+  addEventListener('pagehide', mark); document.addEventListener('visibilitychange', () => { if (document.hidden) mark(); });
+})();
 
 // Presenter iPhone frame: ?inset=N pushes content below the status bar and Dynamic Island.
 (() => { const n = +(new URLSearchParams(location.search).get('inset') || 0); if (n) { document.documentElement.style.setProperty('--inset', n + 'px'); document.documentElement.classList.add('inset'); } })();
