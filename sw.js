@@ -1,6 +1,6 @@
 // Offline copy of the whole demo. Every file is stored on first visit; afterwards each screen opens from the phone
 // at once and is refreshed in the background when there is a connection. Bump VERSION when files are added.
-const VERSION = 'frayorder-v2';
+const VERSION = 'frayorder-v3';
 const FILES = [
   './', 'hub.html', 'index.html', 'waiter.html', 'kitchen.html', 'manager.html',
   'shared.js', 'lang.js', 'presenter.js', 'pwa.js', 'glass.css', 'staff.css', 'manifest.webmanifest',

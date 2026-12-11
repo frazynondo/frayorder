@@ -17,7 +17,7 @@ const VENUES = {
     try { localStorage.setItem('kw-menu-v1:' + id, JSON.stringify({ cats: menu, old: [] })); localStorage.setItem(this.key, JSON.stringify([...this.list(), { id, name: txt(name, 60) || 'Restaurant' }])); } catch { return null; }
     this.use(id); return id;
   },
-  remove(id) { try { localStorage.setItem(this.key, JSON.stringify(this.list().filter(v => v.id !== id))); ['kw-menu-v1:', 'kw-concept-v3:'].forEach(k => localStorage.removeItem(k + id)); } catch {} if (VENUE.id === id) this.use(''); }
+  remove(id) { try { localStorage.setItem(this.key, JSON.stringify(this.list().filter(v => v.id !== id))); Object.keys(localStorage).filter(k => k.endsWith(':' + id) || k.includes(':' + id + ':')).forEach(k => localStorage.removeItem(k)); } catch {} if (VENUE.id === id) this.use(''); }
 };
 const VENUE = VENUES.cur(), VSFX = VENUE.id ? ':' + VENUE.id : '';
 // Every open screen follows the presenter when the restaurant in use changes.
@@ -205,7 +205,8 @@ function elapsed(ms) { const s = Math.max(0, Math.floor(ms / 1000)), m = Math.fl
       KW.write(s);
     }
   }
-  const mark = () => { try { localStorage.setItem(SEEN, String(Date.now())); } catch {} };
+  // A restaurant removed from another screen leaves nothing behind: stop marking once it is gone.
+  const mark = () => { if (!VENUE.sample && !VENUES.list().some(v => v.id === VENUE.id)) return; try { localStorage.setItem(SEEN, String(Date.now())); } catch {} };
   mark(); setInterval(() => { if (!document.hidden) mark(); }, 30000);
   addEventListener('pagehide', mark); document.addEventListener('visibilitychange', () => { if (document.hidden) mark(); });
 })();

@@ -24,7 +24,11 @@
     'Large': 'Kubwa', 'Regular': 'Kawaida', 'Meal deal': 'Ofa ya mlo',
     // waiter
     'Floor': 'Ukumbini', 'New orders': 'Oda mpya', 'Ready to serve': 'Tayari kupeleka', 'Take payment': 'Pokea malipo', 'In the kitchen': 'Jikoni',
-    'Reject': 'Kataa', 'Accept': 'Kubali', 'Edit': 'Badilisha', 'Edit order': 'Badilisha oda', 'Change the dish': 'Badilisha chakula', 'Save changes': 'Hifadhi mabadiliko', 'Add a dish': 'Ongeza chakula', 'Remove': 'Ondoa', 'Out of stock': 'Imeisha', 'Added': 'Imeongezwa', 'Changed after paying': 'Imebadilishwa baada ya kulipa', 'The order changed after it was paid.': 'Oda imebadilishwa baada ya kulipwa.', 'Pay at the end': 'Lipa mwisho', 'Cash received': 'Pesa imepokelewa', 'Card paid': 'Kadi imelipwa',
+    'Reject': 'Kataa', 'Accept': 'Kubali', 'Edit': 'Badilisha', 'Edit order': 'Badilisha oda', 'Change the dish': 'Badilisha chakula', 'Save changes': 'Hifadhi mabadiliko', 'Add a dish': 'Ongeza chakula', 'New dish': 'Chakula kipya', 'Change dish': 'Badilisha chakula', 'Add photo': 'Ongeza picha', 'Change photo': 'Badilisha picha',
+    'Name': 'Jina', 'Short description': 'Maelezo mafupi', 'Price (TSh)': 'Bei (TSh)', 'Minutes to make': 'Dakika za kupika', 'Section': 'Sehemu',
+    'Show the "Popular" tag': 'Onyesha alama ya "Maarufu"', 'Save': 'Hifadhi', 'Yes, remove': 'Ndiyo, ondoa', 'Put the sample menu back': 'Rudisha menyu ya mfano',
+    'Give the dish a name.': 'Kipe chakula jina.', 'Type the price in shillings.': 'Andika bei kwa shilingi.', 'Type how many minutes it takes to make.': 'Andika dakika za kukipika.',
+    'Could not save on this device.': 'Imeshindikana kuhifadhi kwenye kifaa hiki.', 'This device is full of photos. Remove a photo or use a smaller one.': 'Kifaa hiki kimejaa picha. Ondoa picha au tumia ndogo zaidi.', 'Remove': 'Ondoa', 'Out of stock': 'Imeisha', 'Added': 'Imeongezwa', 'Changed after paying': 'Imebadilishwa baada ya kulipa', 'The order changed after it was paid.': 'Oda imebadilishwa baada ya kulipwa.', 'Pay at the end': 'Lipa mwisho', 'Cash received': 'Pesa imepokelewa', 'Card paid': 'Kadi imelipwa',
     'No orders waiting': 'Hakuna oda zinazosubiri', 'Nothing ready yet': 'Bado hakuna kilicho tayari', 'No bills to collect': 'Hakuna bili za kukusanya',
     'Kitchen is clear': 'Jikoni hakuna oda', 'Kitchen to start': 'Jikoni kuanza', 'Just now': 'Sasa hivi',
     'A dish has run out': 'Chakula kimeisha', 'Wrong table': 'Meza si sahihi', 'Duplicate order': 'Oda imejirudia', 'Other': 'Sababu nyingine', 'Back': 'Rudi',
